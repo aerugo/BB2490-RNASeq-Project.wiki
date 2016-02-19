@@ -1,4 +1,4 @@
-##Student project BB2490 – spring 2016**
+##Student project BB2490 – spring 2016
 
 ###Preliminary title:
 The effect of sub-sampling of large RNA-seq data sets on gene expression analysis

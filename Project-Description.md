@@ -3,10 +3,10 @@
 **Preliminary title:**
 The effect of sub-sampling of large RNA-seq data sets on gene expression analysis
 
-**AIM: **
+**AIM:**
 To find differentially expressed genes, and genes exhibiting allele-specific expression, by using a sub-sampling strategy of a very large RNA-seq data set.
 
-**BACKGROUND **
+**BACKGROUND**
 This is a study aimed at detecting (i) differentially expressed genes in human blood, between a set of inflammatory and a set of non-inflammatory samples, and (ii) genes that exhibit allele-specific expression in individual samples. To this end, we have collected blood samples from 8 healthy volunteers (numbered 10, 11, 12, 14, 15, 16, 17, 18). White blood cells were extracted, and for each individual, one part of each sample was treated by LPS and one part was left untreated, thus resulting in 16 samples. LPS (lipopolysaccharide) stimulus is known to elicit an inflammatory response. Inflammation processes have been implicated in several diseases, e.g., cardiovascular disease. 
 In initial studies, we have seen that these data sets behave rather oddly (e.g., there are surprisingly few differentially expressed genes), and one hypothesis is that the sequencing has reached a depth such that it impairs the ability to find differentially expressed genes and genes with allele-specific expression. Thus, we would like to try a sub-sampling strategy where only a certain percentage of the reads are used.
 

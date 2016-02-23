@@ -54,6 +54,9 @@ First, we'll trim possible adaptor sequences from the reads. Often, the adaptors
 
 The wrapper [TrimGalore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/) combines cutadapt and fastQC in a single command. We used this in a [bashscript](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/trimming.sh), which we tried out on `SN10_UNST_ATCACG_L001_R2` to compare with the FastQC analysis of the raw reads. We put this job in queue on Uppmax.
 
+Command used was:
+`trim_galore -a ${adapter} -a2 ${adapter} -q 25 --stringency 1 --paired --length 25 -o ${output} ${input}SN10_UNST_ATCACG_L001_R1_001.fastq.gz ${input}SN10_UNST_ATCACG_L001_R1_002.fastq.gz`
+
 #####Mapping and post-processing
 
 We are planning to use STAR for mapping and will then filter based on mapping quality with SAMTools.

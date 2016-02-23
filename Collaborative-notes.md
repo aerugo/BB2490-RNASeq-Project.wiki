@@ -18,3 +18,7 @@ fragment (R1 and R2) (paired-end sequencing).
 
 I also attach a very supervicial sequence delivery report, but it
 basically only refers to the report files.
+
+## Data and adaptor tags
+
+

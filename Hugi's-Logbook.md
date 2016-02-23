@@ -99,4 +99,5 @@ Bases preceding removed adapters:
   none/other: 0.0%
 ```
 
-Results look promising. I will now start a full FastQC analysis on pre-processed data for `SN10_UNST_ATCACG_L001_R2` using same [bash script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/fastqc.sh) as before.
+Results look promising. I ran a full FastQC analysis on pre-processed data for `SN10_UNST_ATCACG_L001_R2` using same [bash script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/fastqc.sh) as before.
+[Results in the FastQC report](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/2016-02-23/fastq_results_trimgalore_SN10_UNST_ATCACG_L001_R2/SN10_UNST_ATCACG_L001_R1_001_val_1.fq_fastqc.html) show that only reads of sufficient quality are now included, however there is still not equal distribution of bases at beginning of reads. Have the adapters not been correctly removed?

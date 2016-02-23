@@ -65,3 +65,35 @@ After the steps above are complete, we will have 6 BAM files - treated and untre
 #####Allele specific expression
 
 How this will be done is yet to be determined.
+
+#####February 23d 2016 – Supplemental
+
+TrimGalore job on Uppmax of `SN10_UNST_ATCACG_L001_R2` finished. These were the results:
+
+```
+=== Summary ===
+
+Total reads processed:              14,841,304
+Reads with adapters:                 4,687,190 (31.6%)
+Reads written (passing filters):    14,841,304 (100.0%)
+
+Total basepairs processed: 1,484,130,400 bp
+Quality-trimmed:              54,195,694 bp (3.7%)
+Total written (filtered):  1,416,848,833 bp (95.5%)
+
+=== Adapter 1 ===
+
+Sequence: ATCACG; Type: regular 3'; Length: 6; Trimmed: 4687190 times.
+
+No. of allowed errors:
+0-6 bp: 0
+
+Bases preceding removed adapters:
+  A: 28.5%
+  C: 29.8%
+  G: 26.2%
+  T: 15.5%
+  none/other: 0.0%
+```
+
+Results look promising. I will now start a full FastQC analysis on pre-processed data for `SN10_UNST_ATCACG_L001_R2` using same [bash script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/fastqc.sh) as before.

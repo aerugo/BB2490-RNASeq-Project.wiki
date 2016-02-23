@@ -1,4 +1,4 @@
-`proj5_ASE/
+```proj5_ASE/
 |-- 130104_SN866_0197_AC1DLVACXX
 |   |-- checksums.md5
 |   |-- Plots
@@ -7066,4 +7066,4 @@
         |-- SN12_UNST_ACAGTG_L005_R1_001.fastq.gz
         |-- SN12_UNST_ACAGTG_L005_R2_001.fastq.gz
         |-- SN12_UNST_ACAGTG_L006_R1_001.fastq.gz
-        `-- SN12_UNST_ACAGTG_L006_R2_001.fastq.gz`
+        `-- SN12_UNST_ACAGTG_L006_R2_001.fastq.gz```

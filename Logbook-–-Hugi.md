@@ -1,5 +1,5 @@
 ## February 17th 2016
-We settled on GitHub both for hosting code and logbooks. Since the rest of the group were not very familiar with Git, we had a little workshop this afternoon where we set up the GitHub repo. We also decided on Python as our go-to scripting language and set up the IDE PyCharm on Amy's and Tobias's computers. We also made sure that UppMax has Git installed. 
+We settled on GitHub both for hosting code and logbooks. Since the rest of the group were not very familiar with Git, we had a little workshop this afternoon where we set up the GitHub repo. We also decided on Python and Bash as our go-to scripting languages and set up the IDE PyCharm on Amy's and Tobias's computers. We also made sure that UppMax has Git installed. 
 
 ## February 19th 2016
 Meeting with Olof after seminar. 

@@ -66,7 +66,7 @@ After the steps above are complete, we will have 6 BAM files - treated and untre
 
 How this will be done is yet to be determined.
 
-#####February 23d 2016 – Supplemental
+##February 23d 2016 – Supplemental
 
 TrimGalore job on Uppmax of `SN10_UNST_ATCACG_L001_R2` finished. These were the results:
 

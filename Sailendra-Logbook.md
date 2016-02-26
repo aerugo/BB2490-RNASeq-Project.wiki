@@ -157,7 +157,21 @@ Based on single sample lane we will optimize our pipleine and run in all of samp
 
 Today we started with presentation seminar of works we have done so far. The links to [presentation slides] (https://docs.google.com/presentation/d/1NWx8TpVB4qenj-PjjV_0ftvjh8tmLVHG0ITJtrUTbjI/edit#slide=id.p) can be seen here. As pointed earlier in diary and subsequent analysis of reads, there seems to unequal distribution of reads sequencing in different samples. Hence the earlier subsampling approach of taking one lanes from each samples could be inefficient subusampling strategies. We discussed about other alternative methods that can be used to subsampling. One method that we thought could work subsampling from the sample with the lowest read sequencing depths and subsequently accommodating other samples based on read depths of these samples. However, in order to follow and subsequently run all samples in once, we needed a optimized methods. Thus we sat down and starting running some codes on preprocessing and mapping of reads from one sample SN_10 for both unstimulated and stimulated conditions.
 
+## Writing and combining sbatch scripts for preprocesing of reads from many fastq files
 
+I worked in sbatch script to get trimmed reads from different fastq files from different samples. Following our discussion about adapters sequences, we activated TrimGalore autoadapter finder command to find reads from 1 sample i.e SN10 in both conditions (Stimulated and Unstimulated) . The [sbatch script] produces (https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/trimming.sh) trimmed reads from the input raw fastq formats. 
+
+## Mapping and Alignment of trimmed reads ##
+
+Following our course with mapping tools, we finally settled for STAR mapping alignments. The salient features of mapping tools are with general literature review we found most of RNA sequencing analysis are using STAr aligners and these seems to work better to find alternate splincing sites better than other tools. However, the mapping tools needs few other parameters settled before real mapping of trimmed reads. We browsed through [user manual] (http://labshare.cshl.edu/shares/gingeraslab/www-data/dobin/STAR/STAR.posix/doc/STARmanual.pdf) in order to get our work cut out.
+
+### Generating genome indexes for mapping files ###
+
+We started out with indexing of reference human genomes for mapping. For this we had to have Reference human genome. For this we took ENSEMBL Reference human genome database, [Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz] (ftp://ftp.ensembl.org/pub/release-83/fasta/homo_sapiens/dna/) from ENSEMBL database. And provided the index files as [sbatch script] (https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/star_generate_index.sh). We followed the recipe as have been provided in the manuals. However, it has to taken into consideration that we have to make the indexing as node jobs in uppmax as it took considerable computation time and space (at least 100G) was demanded in manual.
+
+#### Mapping of trimmed reads using STAR aligner ###
+
+Following the indexing, we made a [sbatch script] (https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/star_mapping.sh) to map trimmed reads into reference genomes. This is taking considerable time and hopefully we are planning to parallelize the methods in order to map multiple samples at once. 
 
 
 

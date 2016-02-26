@@ -153,6 +153,9 @@ Tool recommended : [GeneAsie] (http://www.nature.com/articles/srep21134)
 Based on single sample lane we will optimize our pipleine and run in all of samples serially to give the DE expressed genes and ASE in RNA seq data. It would be interesting how paramertes such as coverage depth, DE and ASE would change for each of subsampled RNAseq data.
 
 
+# Day 9: Working together and hands on sbatch script with Hugio and Tobias 26 Feb 2016#
+
+Today we started with presentation seminar of works we have done so far. The links to [presentation slides] (https://docs.google.com/presentation/d/1NWx8TpVB4qenj-PjjV_0ftvjh8tmLVHG0ITJtrUTbjI/edit#slide=id.p) can be seen here. As pointed earlier in diary and subsequent analysis of reads, there seems to unequal distribution of reads sequencing in different samples. Hence the earlier subsampling approach of taking one lanes from each samples could be inefficient subusampling strategies. We discussed about other alternative methods that can be used to subsampling. One method that we thought could work subsampling from the sample with the lowest read sequencing depths and subsequently accommodating other samples based on read depths of these samples. However, in order to follow and subsequently run all samples in once, we needed a optimized methods. Thus we sat down and starting running some codes on preprocessing and mapping of reads from one sample SN_10 for both unstimulated and stimulated conditions.
 
 
 

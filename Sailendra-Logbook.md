@@ -159,7 +159,7 @@ Today we started with presentation seminar of works we have done so far. The lin
 
 ## Writing and combining sbatch scripts for preprocesing of reads from many fastq files
 
-I worked in sbatch script to get trimmed reads from different fastq files from different samples. Following our discussion about adapters sequences, we activated TrimGalore autoadapter finder command to find reads from 1 sample i.e SN10 in both conditions (Stimulated and Unstimulated) . The [sbatch script] produces (https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/trimming.sh) trimmed reads from the input raw fastq formats. 
+I worked in sbatch script to get trimmed reads from different fastq files from different samples. Following our discussion about adapters sequences, we activated TrimGalore autoadapter finder command to find reads from 1 sample i.e SN10 in both conditions (Stimulated and Unstimulated) . The [sbatch script] (https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/trimming.sh) produces trimmed reads from the input raw fastq formats. 
 
 ## Mapping and Alignment of trimmed reads ##
 

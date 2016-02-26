@@ -173,8 +173,16 @@ Bases preceding removed adapters:
 
 ## February 26th 2016
 
-I met with Tobias and Sailendra in the afternoon. We went forward with letting TrimGalore auto detect the adapter sequences and Sailendra wrote a script to run this on all read files, followed by a FastQC analysis. 
+I met with Tobias and Sailendra in the afternoon. We went forward with letting TrimGalore auto detect the adapter sequences and Sailendra wrote a script to run this on all read files, followed by a FastQC analysis. We changed the trimming script to include subsequent FastQC analysis. We will run this for all of the data 
 
 Sailendra noticed a strange issue with a very uneven sequencing depth between the samples. It looks like some samples were sequenced to around 40 M reads, while other were sequenced to over 100 M reads. We don't know how this will affect us and we might need to reconsider how we do subsampling.
 
-I started reading up on how to run STAR.
+I started reading up on how to run STAR. The [manual](https://cdn.rawgit.com/alexdobin/STAR/master/doc/STARmanual.pdf) provides good documentation.
+
+To map the reads with STAR, we first need to generate a genome index for a reference genome. We decided to use GRCh38, which we downloaded [from the Ensembl FTP server](http://ftp.ensembl.org/pub/release-77/fasta/homo_sapiens/dna/). We then ran an sbatch [script to generate the index](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/star_generate_index.sh) with STAR using these parameters:
+
+`STAR --runMode genomeGenerate --genomeDir ${output} --genomeFastaFiles ${input}Homo_sapiens.GRCh38.dna.primary_assembly.fa --runThreadN 8`
+
+Generating the index will take some time. We prepared the [script for mapping](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/star_mapping.sh) using the generated index, which we will start tonight or tomorrow. We decided to pretty much go with the default parameters of STAR, and to not enable detection of chimeric transcript. Out rationale was that chimeric transcripts do not influence our research question of optimal sequencing depth. We will run mapping with the following parameters:
+
+`STAR --genomeDir ${reference}CHANGETOINDEX --runThreadN 8 --readFilesIn ${input}SN10_UNST_ATCACG_L001_R1_001_val_1.fq.gz ${input}SN10_UNST_ATCACG_L001_R2_001_val_2.fq.gz --readFilesCommand gunzip -c --outReadsUnmapped Fastx --outFileNamePrefix ${output}/SN10_UNST_ATCACG_L001/`

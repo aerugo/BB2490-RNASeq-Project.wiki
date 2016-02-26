@@ -108,7 +108,7 @@ And using unix command as below count the individiual reads in each fastq files
  zgrep -c '^@' Sample_SN_11_UNST/S* > /proj/g2015056/nobackup/Subsample/130104_SN866_0198_BC1DAYACXX/RC_SN11_UNST
 ```
 
-Here we see quite a drastic range of sequence reads in each of files. For example in flowcell "130104_SN866_0197_AC1DLVACXX" Sample10 LPS range 1 was ranged from 16.95M to 21.20M range while in other flowcell it ranged from 17.38M to 21.06M. We plotted a barplot of reads from 2 flow cells as shown in figure (dont know how to post figure in here)
+Here we see quite a drastic range of sequence reads in each of files. For example in flowcell "130104_SN866_0197_AC1DLVACXX" Sample10 LPS range 1 was ranged from 16.95M to 21.20M range while in other flowcell it ranged from 17.38M to 21.06M. We plotted a barplot of reads from 2 flow cells as shown in figure ![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/Readcounts.png)
 
 # Day 6: Working together and hands on sbatch script with Hugio 23 Feb 2016#
 

@@ -105,3 +105,76 @@ Results look promising. I ran a full FastQC analysis on pre-processed data for `
 ## February 25th 2016
 
 TrimGalore can autodetect adapters to remove. I tried to trim the reads using that feature, rather than passing the tag sequence. This did not affect the nucleotide distribution in the beginning of the reads, but it did remove some overrepresented kmer sequence at the end of the reads. See [kmer content of unprocessed reads](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/2016-02-23/fastq_results_raw_SN10_UNST_ATCACG_L001_R2/SN10_UNST_ATCACG_L001_R1_001_fastqc.html#M11) vs [kmer content of processed reads with TrimGalore without specified adapter](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/2016-02-23/fastq_results_raw_SN10_UNST_ATCACG_L001_R2/SN10_UNST_ATCACG_L001_R1_001_fastqc.html). This made us notice that the [results we got when using the tag for the adapter sequence](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/2016-02-23/fastq_results_trimgalore_SN10_UNST_ATCACG_L001_R2/SN10_UNST_ATCACG_L001_R1_001_val_1.fq_fastqc.html#M11) have a very strange kmer content in the same region, so we'll discard that data for now.
+
+This is the TrimGalore report when auto detecting adapters.
+
+````
+AUTO-DETECTING ADAPTER TYPE
+===========================
+Attempting to auto-detect adapter type from the first 1 million sequences of the first file (>> /proj/g2015056/BB2490/proj5_ASE/130104_SN866_$
+
+Found perfect matches for the following adapter sequences:
+Adapter type    Count   Sequence        Sequences analysed	Percentage
+Illumina        6431    AGATCGGAAGAGC   1000000 0.64
+Nextera 9	CTGTCTCTTATA    1000000 0.00
+smallRNA        7	ATGGAATTCTCG    1000000 0.00
+Using Illumina adapter for trimming (count: 6431). Second best hit was Nextera (count: 9)
+
+Writing report to '/proj/g2015056/BB2490/proj5_ASE/BB2490-RNASeq-Project/data/preprocessed_reads/20160225-trimgalore/SN10_UNST_ATCACG_L001_R1$
+
+SUMMARISING RUN PARAMETERS
+==========================
+Input filename: /proj/g2015056/BB2490/proj5_ASE/130104_SN866_0197_AC1DLVACXX/Sample_SN10_UNST/SN10_UNST_ATCACG_L001_R1_001.fastq.gz
+Trimming mode: paired-end
+Trim Galore version: 0.4.0
+Cutadapt version: 1.8
+Quality Phred score cutoff: 25
+Quality encoding type selected: ASCII+33
+Adapter sequence: 'AGATCGGAAGAGC' (Illumina TruSeq, Sanger iPCR; auto-detected)
+Maximum trimming error rate: 0.1 (default)
+Minimum required adapter overlap (stringency): 1 bp
+Minimum required sequence length for both reads before a sequence pair gets removed: 25 bp
+Output file(s) will be GZIP compressed
+
+Writing final adapter and quality trimmed output to SN10_UNST_ATCACG_L001_R1_001_trimmed.fq.gz
+
+  >>> Now performing quality (cutoff 25) and adapter trimming in a single pass for the adapter sequence: 'AGATCGGAAGAGC' from file /proj/g201$
+10000000 sequences processed
+This is cutadapt 1.8 with Python 2.7.6
+Command line parameters: -f fastq -e 0.1 -q 25 -O 1 -a AGATCGGAAGAGC /proj/g2015056/BB2490/proj5_ASE/130104_SN866_0197_AC1DLVACXX/Sample_SN10$
+Trimming 1 adapter(s) with at most 10.0% errors in single-end mode ...
+Finished in 312.14 s (21 us/read; 2.85 M reads/minute).
+
+
+=== Summary ===
+
+Total reads processed:              14,841,304
+Reads with adapters:                 5,012,596 (33.8%)
+Reads written (passing filters):    14,841,304 (100.0%)
+
+Total basepairs processed: 1,484,130,400 bp
+Quality-trimmed:              54,195,694 bp (3.7%)
+Total written (filtered):  1,419,196,446 bp (95.6%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAAGAGC; Type: regular 3'; Length: 13; Trimmed: 5012596 times.
+
+No. of allowed errors:
+0-9 bp: 0; 10-13 bp: 1
+
+Bases preceding removed adapters:
+  A: 30.1%
+  C: 32.7%
+  G: 22.1%
+  T: 15.0%
+  none/other: 0.2%
+```
+
+## February 26th 2016
+
+I met with Tobias and Sailendra in the afternoon. We went forward with letting TrimGalore auto detect the adapter sequences and Sailendra wrote a script to run this on all read files, followed by a FastQC analysis. 
+
+Sailendra noticed a strange issue with a very uneven sequencing depth between the samples. It looks like some samples were sequenced to around 40 M reads, while other were sequenced to over 100 M reads. We don't know how this will affect us and we might need to reconsider how we do subsampling.
+
+I started reading up on how to run STAR.

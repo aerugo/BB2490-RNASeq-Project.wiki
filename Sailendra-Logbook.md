@@ -180,3 +180,6 @@ Past two days, I have been working to resolve some issues caused with indexing a
 STAR --runMode genomeGenerate --genomeDir ${output} --genomeFastaFiles ${input}Homo_sapiens.GRCh38.dna.primary_assembly.fa --sjdbGTFfile ${input}Homo_sapiens.GRCh38.83.gtf --runThreadN 8
 ```
 
+My rationle for using the GTF file is that we have GTF file available for indexing and as it has been reported in the manual, supplying of GTF files improves the splicing junction indexing. However, this meant rerunning indexing command again which was cumbersome as well. However I successfully ran indexing of with the indexing till the time I am writing my diary.
+
+This also meant re running mapping script again. But before that I looked into the earlier SAM files that was mapping files from previous runs. I specifically noticed that alignment in the main files were realtively lesser than ones in chimeric reads. 

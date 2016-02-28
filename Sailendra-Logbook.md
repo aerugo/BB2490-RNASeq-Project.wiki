@@ -182,4 +182,42 @@ STAR --runMode genomeGenerate --genomeDir ${output} --genomeFastaFiles ${input}H
 
 My rationle for using the GTF file is that we have GTF file available for indexing and as it has been reported in the manual, supplying of GTF files improves the splicing junction indexing. However, this meant rerunning indexing command again which was cumbersome as well. However I successfully ran indexing of with the indexing till the time I am writing my diary.
 
-This also meant re running mapping script again. But before that I looked into the earlier SAM files that was mapping files from previous runs. I specifically noticed that alignment in the main files were realtively lesser than ones in chimeric reads. 
+This also meant re running mapping script again. But before that I looked into the earlier SAM files that was mapping files from previous runs. I specifically noticed that alignment in the main files were relatively lesser than ones in chimeric reads. For the investigation of aligned reads,I first converted the sam files into bam files using sam tools and used samtools and provides command as :
+
+```shell
+module load bioinfo-tools samtool
+samtools -bS SN10_UNST_ATCACG_L001Aligned.out.sam > SN10_UNST_ATCACG_L001Aligned.out.bam
+samtools flagstat SN10_UNST_ATCACG_L001Aligned.out.bam 
+```
+
+It gave me mapped statistics such as 
+
+```
+1246664 + 0 in total (QC-passed reads + QC-failed reads)
+0 + 0 duplicates
+1246664 + 0 mapped (100.00%:-nan%)
+1246664 + 0 paired in sequencing
+623332 + 0 read1
+623332 + 0 read2
+1246664 + 0 properly paired (100.00%:-nan%)
+1246664 + 0 with itself and mate mapped
+0 + 0 singletons (0.00%:-nan%)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```
+
+Similar commands were also used for stimulated bam files and gave results as:
+
+```
+1371486 + 0 in total (QC-passed reads + QC-failed reads)
+0 + 0 duplicates
+1371486 + 0 mapped (100.00%:-nan%)
+1371486 + 0 paired in sequencing
+685743 + 0 read1
+685743 + 0 read2
+1371486 + 0 properly paired (100.00%:-nan%)
+1371486 + 0 with itself and mate mapped
+0 + 0 singletons (0.00%:-nan%)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```

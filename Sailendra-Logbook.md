@@ -178,5 +178,5 @@ Past two days, I have been working to resolve some issues caused with indexing a
 
 ```shell
 STAR --runMode genomeGenerate --genomeDir ${output} --genomeFastaFiles ${input}Homo_sapiens.GRCh38.dna.primary_assembly.fa --sjdbGTFfile ${input}Homo_sapiens.GRCh38.83.gtf --runThreadN 8
-´´´
+```
 

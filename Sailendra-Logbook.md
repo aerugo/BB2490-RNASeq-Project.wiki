@@ -221,3 +221,4 @@ Similar commands were also used for stimulated bam files and gave results as:
 0 + 0 with mate mapped to a different chr
 0 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
+The interesting observation was obiviously to see how low reads are mapped. Of all the reads provided only 1.24 Millions and 1.37 reads were mapped for Sample S10 from flowcell_1. Additionally, I had supplied chimeric reads output as well. Interestingly, it was seen that most of read were dumped into chimeric reads. The mapping folder contained additional log files which provided information regarding junction information of aligned and chimeric reads.

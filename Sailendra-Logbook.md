@@ -173,5 +173,9 @@ We started out with indexing of reference human genomes for mapping. For this we
 
 Following the indexing, we made a [sbatch script] (https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/star_mapping.sh) to map trimmed reads into reference genomes. This is taking considerable time and hopefully we are planning to parallelize the methods in order to map multiple samples at once. 
 
+# Day 10/11 Resolving issues with Indexing and Mapping with STAR #
+Past two days, I have been working to resolve some issues caused with indexing and mapping of reads with STAR mappers. Last Friday, we have submitted script to index Homo-sapiens.GR.38 dna assembly for following mapping of STAR. However, upon careful and repeated perusual of STAR manual, I figured out that we have not supplied indexing with gtf files for indexing. Thus, I first downloaded ENSEMBL [GR.Ch38] (ftp://ftp.ensembl.org/pub/release-83/gtf/homo_sapiens) files into nobackup folder in proj g2015058. Then subsequently, adjusted parameter into indexing script as:
+
+STAR --runMode genomeGenerate --genomeDir ${output} --genomeFastaFiles ${input}Homo_sapiens.GRCh38.dna.primary_assembly.fa --sjdbGTFfile ${input}Homo_sapiens.GRCh38.83.gtf --runThreadN 8
 
 

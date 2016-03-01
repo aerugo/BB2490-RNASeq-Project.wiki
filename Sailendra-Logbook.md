@@ -222,3 +222,68 @@ Similar commands were also used for stimulated bam files and gave results as:
 0 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
 The interesting observation was obiviously to see how low reads are mapped. Of all the reads provided only 1.24 Millions and 1.37 reads were mapped for Sample S10 from flowcell_1. Additionally, I had supplied chimeric reads output as well. Interestingly, it was seen that most of read were dumped into chimeric reads. The mapping folder contained additional log files which provided information regarding junction information of aligned and chimeric reads.
+
+# Solving the problem with mapping in star Marc 01 2016 #
+Previously, we had seen some odd results from mapping with STAR. of all the reads only 0.02% were aligned to reference genome, thus I had to dig in mapping script to find faults in codes. After few tweaks, I removed chimeric reads options as I was unsure to which overhanging parameters to use. Additionally, I unzipped .fq files obtained from trimming reads. Upon reading command as shown below 
+
+```shell
+STAR --genomeDir ${reference} --runThreadN 8 --readFilesIn ${input}SN10_UNST_ATCACG_L001_R1_001_val_1.fq ${input}SN10_UNST_ATCACG_L001_R2_001_val_2.fq --outReadsUnmapped Fastx --outFileNamePrefix ${output}/SN10_\
+UNST_ATCACG_L001```
+
+Now the log files from running mapping alignement stores all the quality control metrices required. Now we see from .log.final output gave following result
+
+
+```
+ Started job on |	Feb 29 22:31:20
+                             Started mapping on |	Feb 29 22:37:14
+                                    Finished on |	Feb 29 22:40:56
+       Mapping speed, Million of reads per hour |	233.22
+
+                          Number of input reads |	14381768
+                      Average input read length |	192
+                                    UNIQUE READS:
+                   Uniquely mapped reads number |	13491222
+                        Uniquely mapped reads % |	93.81%
+                          Average mapped length |	191.68
+                       Number of splices: Total |	8509020
+            Number of splices: Annotated (sjdb) |	8392084
+                       Number of splices: GT/AG |	8430278
+                       Number of splices: GC/AG |	59777
+                       Number of splices: AT/AC |	6935
+               Number of splices: Non-canonical |	12030
+                      Mismatch rate per base, % |	0.20%
+                         Deletion rate per base |	0.01%
+                        Deletion average length |	1.71
+                        Insertion rate per base |	0.01%
+                       Insertion average length |	1.45
+                             MULTI-MAPPING READS:
+        Number of reads mapped to multiple loci |	696477
+             % of reads mapped to multiple loci |	4.84%
+        Number of reads mapped to too many loci |	8741
+             % of reads mapped to too many loci |	0.06%
+                                  UNMAPPED READS:
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.24%
+                     % of reads unmapped: other |	0.04%
+                                  CHIMERIC READS:
+                       Number of chimeric reads |	0
+                            % of chimeric reads |	0.00%
+```
+From the above table it seems at least 93.81% of reads are mapped from our data. which is indeed a good sign that we are heading in right direction. Additionally using flagstat tool in samtools we get following statistics for SN10_UNST_ATCACG_L001Aligned.out.bam sample:
+
+```
+33724106 + 0 in total (QC-passed reads + QC-failed reads)
+0 + 0 duplicates
+33697921 + 0 mapped (99.92%:-nan%)
+33724106 + 0 paired in sequencing
+16862426 + 0 read1
+16861680 + 0 read2
+33668016 + 0 properly paired (99.83%:-nan%)
+33668016 + 0 with itself and mate mapped
+29905 + 0 singletons (0.09%:-nan%)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```
+
+Now, we have to convert the reads information into count data that can be feed into downstreaming analysis such as Differential expression analysis. For this we have HTseq tools.
+

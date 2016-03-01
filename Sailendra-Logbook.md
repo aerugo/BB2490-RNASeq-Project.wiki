@@ -228,7 +228,8 @@ Previously, we had seen some odd results from mapping with STAR. of all the read
 
 ```shell
 STAR --genomeDir ${reference} --runThreadN 8 --readFilesIn ${input}SN10_UNST_ATCACG_L001_R1_001_val_1.fq ${input}SN10_UNST_ATCACG_L001_R2_001_val_2.fq --outReadsUnmapped Fastx --outFileNamePrefix ${output}/SN10_\
-UNST_ATCACG_L001```
+UNST_ATCACG_L001
+```
 
 Now the log files from running mapping alignement stores all the quality control metrices required. Now we see from .log.final output gave following result
 

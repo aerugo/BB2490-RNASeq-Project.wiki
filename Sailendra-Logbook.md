@@ -287,7 +287,8 @@ From the above table it seems at least 93.81% of reads are mapped from our data.
 ```
 
 Now, we have to convert the reads information into count data that can be feed into downstreaming analysis such as Differential expression analysis. For this we have HTseq tools. Following command was supplied to each of the files 
-```
+
+```shell
 htseq-count -m intersection-strict -t exon -i gene_id SN10_UNST_ATCACG_L001Aligned.out.sam /proj/g2015056/nobackup/Homo_sapiens.GRCh38.83.gtf > SN10_UNST_ATCACG.count.txt
 ```
 

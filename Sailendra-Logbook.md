@@ -292,5 +292,6 @@ Now, we have to convert the reads information into count data that can be feed i
 htseq-count -m intersection-strict -t exon -i gene_id SN10_UNST_ATCACG_L001Aligned.out.sam /proj/g2015056/nobackup/Homo_sapiens.GRCh38.83.gtf > SN10_UNST_ATCACG.count.txt
 ```
 
+# Day March 02 2016 #
 
-
+This [page](https://github.com/stephenturner/oneliners/blob/b9add3222d6b90d5f8182bb90392a12fbea466a0/README.md#seqtk) have interestng one liners that could be used for  analysis 

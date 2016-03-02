@@ -186,3 +186,49 @@ To map the reads with STAR, we first need to generate a genome index for a refer
 Generating the index will take some time. We prepared the [script for mapping](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/star_mapping.sh) using the generated index, which we will start tonight or tomorrow. We decided to pretty much go with the default parameters of STAR, and to not enable detection of chimeric transcript. Out rationale was that chimeric transcripts do not influence our research question of optimal sequencing depth. We will run mapping with the following parameters:
 
 `STAR --genomeDir ${reference}CHANGETOINDEX --runThreadN 8 --readFilesIn ${input}SN10_UNST_ATCACG_L001_R1_001_val_1.fq.gz ${input}SN10_UNST_ATCACG_L001_R2_001_val_2.fq.gz --readFilesCommand gunzip -c --outReadsUnmapped Fastx --outFileNamePrefix ${output}/SN10_UNST_ATCACG_L001/`
+
+## March 3d 2016
+
+Full day of work with Sailendra and Tobias. We're moving pretty slowly at this this point. It turns out that with the amount of data we have, it takes a LONG time to do the analysis, even on Uppmax. Since we're not all that adept at bash scripting, we waste time starting jobs that fail many hours later. Very frustrating.
+
+Olof came back to us about the unbalanced read counts. This is his email:
+
+```
+This is not a big problem, and it's not uncommon that situations like
+this arise. For the ASE this doesn't matter since you perform the ASE
+detection within a single sample. For the differential expression, the
+tools you're using should be robust to situations like this. For the
+down-sampling, well it's of course a bit strange that if you downsize
+the LPS sample to 50% it's about as many reads as 100% of the untreated
+sample. I suggest that when you report the down-sampling, use actual
+number of reads (e.g. in a plot, for each sample: number of ASE genes
+vs. number of reads), not the percentage of reads kept.
+```
+
+We still had to solve how to do the subsampling. Using lanes as subsamples becomes a bit strange so I came up with an idea to subsample based on the graph that Sailendra had generated. My thinking was that since there is sequencing depth is uneven, it could be interesting to subsample with that in mind. First subsample would then use the same number of reads for all lanes, second subsample would cutoff readnumber for all lanes at the number of reads in the largest subset of SN10, third subsample would to the same for SN12 and fourth would include all reads. 
+
+![Subsampling](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Subsample.idea.reads.png)
+
+To slightly reduce mapping time, we will pool each lane from two flowcells into a single pooled lane. We will then map each lane individually, generate a new plot as above and subsample the mapped reads before doing the rest of the analysis. We will subsample randomly based on fractions in the plot above, as calculated in [this excel file](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/resources/Report_Reads_RNA_sequencing.xlsx?raw=true). 
+
+We then bad to write scripts to combine the two flow cell lanes and then to trim the data.
+
+```
+# section of bash script to combine files 
+
+output=/proj/g2015056/BB2490/proj5_ASE/BB2490-RNASeq-Project/data/preprocessed_reads/20160302/combined/
+input_fc1=/proj/g2015056/BB2490/proj5_ASE/130104_SN866_0197_AC1DLVACXX/
+input_fc2=/proj/g2015056/BB2490/proj5_ASE/130104_SN866_0198_BC1DAYACXX/
+
+cd ${output}
+
+for directory in ${input_fc1}/S*; do
+    cd ${directory}
+    for file in *.fastq.gz; do
+        file1=$(basename "$file")
+        file2=${input_fc2}$(basename "$directory")/$(basename "$file")
+        cat ${file1} ${file2} > ${output}${file1}
+        gunzip ${output}${file1}
+    done
+done
+```

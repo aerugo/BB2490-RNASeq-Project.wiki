@@ -296,5 +296,14 @@ htseq-count -m intersection-strict -t exon -i gene_id SN10_UNST_ATCACG_L001Align
 
 Today we met at KTH to discuss and formalize plans for proceeding with project. First I gave some quick updates regarding what I have managed to do till now with mapping . Then I continued with HTseq command which gave us count data of reads in defined gene "intersect" model.
 
-Additionally, we discussed more regarding subsampling methodology. We devised a subsampling techniques such that we would be able to sample roughly 30%, 50%, 70% and 100% of read data from all the experiments we proceeded. As shown in the figure [below](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Subsample.idea.reads.png) 
-This [page](https://github.com/stephenturner/oneliners/blob/b9add3222d6b90d5f8182bb90392a12fbea466a0/README.md#seqtk) have interestng one liners that could be used for  analysis 
+Additionally, we discussed more regarding subsampling methodology. We devised a subsampling techniques such that we would be able to sample roughly 30%, 50%, 70% and 100% of read data from all the experiments we proceeded. As shown in the figure 
+we first collapsed two flowcells into one such that now we have four technical replicates for each of three sample. The rationale for collapsing of two flowcells into one was it helped for effective subsampling strategies as we can pool reads from two lanes of each flowcells and also it gave us lesser sample to be analysed in total (rather than total of 96 samples we have now 48 samples). This in turn could lead to effective computation time management.
+
+Following a fruitful discussion, we then turned into running whole pipeline such that to get mapped reads to reference genome we made earlier. First thing we need to do was to combine two flowcells into one. For this we made use of "cat" command in unix. We combined two fastq files from each lanes of two flowcells into one. 
+
+![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Subsample.idea.reads.png)
+
+For this Hugio worked to create a [bash script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/trim_all.sh). At the mean time I submitted HTseq for earlier BAM files. Following that, I too was working in creating a script that would map all reads from these combined flowcell files. I generated three scripts for mapping reads for [SN10](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Star_mapping_SN10.sh), [SN11](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Star_mapping_SN11.sh), and [SN12](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Star_mapping_SN12.sh) samples. I am planning to run it as soon as I get trimmed reads from earlier files. Thus, I am working to get trimmed read of combined fastq files.  
+
+PS. I found this cool [one line unix](https://github.com/stephenturner/oneliners/blob/b9add3222d6b90d5f8182bb90392a12fbea466a0/README.md) command from Stephen Turner page.
+

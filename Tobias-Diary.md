@@ -1,3 +1,7 @@
+I've moved my diary to the wiki in order to get access some convenient functions.
+
+https://rawgit.com/aerugo/BB2490-RNASeq-Project/wiki/Tobias-Diary
+
 # Diary - Tobias Frick
 
 ## Week one

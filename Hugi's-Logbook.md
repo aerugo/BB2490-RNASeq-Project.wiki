@@ -211,7 +211,7 @@ We still had to solve how to do the subsampling. Using lanes as subsamples becom
 
 To slightly reduce mapping time, we will pool each lane from two flowcells into a single pooled lane. We will then map each lane individually, generate a new plot as above and subsample the mapped reads before doing the rest of the analysis. We will subsample randomly based on fractions in the plot above, as calculated in [this excel file](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/resources/Report_Reads_RNA_sequencing.xlsx?raw=true). 
 
-We then bad to write scripts to combine the two flow cell lanes and then to trim the data.
+We then had to write scripts to combine the two flow cell lanes and then to trim the data. I worked on those scripts while Sailendra worked on the downstream mapping script and Tobias worked on automating the excel document we will use to calculate percentages based on number of trimmed, QC:d and mapped reads per flow cell.
 
 ```
 # section of bash script to combine files 

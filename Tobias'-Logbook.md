@@ -1,4 +1,4 @@
-# Diary - Tobias Frick
+# Logbook - Tobias Frick
 
 ## Week one
 

@@ -292,6 +292,9 @@ Now, we have to convert the reads information into count data that can be feed i
 htseq-count -m intersection-strict -t exon -i gene_id SN10_UNST_ATCACG_L001Aligned.out.sam /proj/g2015056/nobackup/Homo_sapiens.GRCh38.83.gtf > SN10_UNST_ATCACG.count.txt
 ```
 
-# Day March 02 2016 #
+# Day 12 (working with group) March 02 2016 #
 
+Today we met at KTH to discuss and formalize plans for proceeding with project. First I gave some quick updates regarding what I have managed to do till now with mapping . Then I continued with HTseq command which gave us count data of reads in defined gene "intersect" model.
+
+Additionally, we discussed more regarding subsampling methodology. We devised a subsampling techniques such that we would be able to sample roughly 30%, 50%, 70% and 100% of read data from all the experiments we proceeded. As shown in the figure [below](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Subsample.idea.reads.png) 
 This [page](https://github.com/stephenturner/oneliners/blob/b9add3222d6b90d5f8182bb90392a12fbea466a0/README.md#seqtk) have interestng one liners that could be used for  analysis 

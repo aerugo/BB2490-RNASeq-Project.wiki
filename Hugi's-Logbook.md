@@ -263,4 +263,4 @@ for i in "${SAMPLES[@]}"; do
 done
 ```
 
-Sailendra had already run a script for SN_10 though, so we ended up removing it from the array before we submitted it to sbatch. Now we have a nice looping script that runs all lanes in parallell and can be adapted to any samples by just changing the data in the array. Smooth!
+Sailendra had already run a script for SN_10 though, so we ended up removing it from the array before we submitted it to sbatch. Now we have a nice looping script that runs all lanes in parallell and can be adapted to any samples by just changing the data in the array (and possibly the substring logic). Smooth!

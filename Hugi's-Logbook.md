@@ -187,7 +187,7 @@ Generating the index will take some time. We prepared the [script for mapping](h
 
 `STAR --genomeDir ${reference}CHANGETOINDEX --runThreadN 8 --readFilesIn ${input}SN10_UNST_ATCACG_L001_R1_001_val_1.fq.gz ${input}SN10_UNST_ATCACG_L001_R2_001_val_2.fq.gz --readFilesCommand gunzip -c --outReadsUnmapped Fastx --outFileNamePrefix ${output}/SN10_UNST_ATCACG_L001/`
 
-## March 3d 2016
+## March 2d 2016
 
 Full day of work with Sailendra and Tobias. We're moving pretty slowly at this this point. It turns out that with the amount of data we have, it takes a LONG time to do the analysis, even on Uppmax. Since we're not all that adept at bash scripting, we waste time starting jobs that fail many hours later. Very frustrating.
 
@@ -232,3 +232,35 @@ for directory in ${input_fc1}/S*; do
     done
 done
 ```
+
+##March 3d 2016
+Late night of project work after work-work. Battled with the trimming script and learned some bash syntax along the way. I'd drafted a script that was kind of inefficient but me and Sailendra worked out the kinks over chat while pushing and pulling on git. In the end, we came up with this:
+
+```
+## Trimming
+
+module load bioinfo-tools
+module add python/2.7
+module add FastQC
+module add cutadapt
+module add TrimGalore
+
+input=/proj/g2015056/BB2490/proj5_ASE/BB2490-RNASeq-Project/data/preprocessed_reads/20160302/combined/
+output=/proj/g2015056/BB2490/proj5_ASE/BB2490-RNASeq-Project/data/preprocessed_reads/20160302/trimmed/
+
+SAMPLES=(SN_10_LPS_CGATGT SN10_UNST_ATCACG SN_11_LPS_TGACCA SN11_UNST_TTAGGC SN_12_LPS_GCCAAT SN12_UNST_ACAGTG)
+
+cd ${input}
+
+for i in "${SAMPLES[@]}"; do
+    for file in ${i}*"R1_001.fastq"; do
+        substring=${file:0:22}
+        paired_read1=${substring}"R1_001.fastq"
+        paired_read2=${substring}"R2_001.fastq"
+        echo "trim_galore -q 25 --stringency 1 --paired --length 25 --fastqc -o "${output}" "${paired_read1}" "${paired_read2} &
+    done
+    wait
+done
+```
+
+Sailendra had already run a script for SN_10 though, so we ended up removing it from the array before we submitted it to sbatch. Now we have a nice looping script that runs all lanes in parallell and can be adapted to any samples by just changing the data in the array. Smooth!

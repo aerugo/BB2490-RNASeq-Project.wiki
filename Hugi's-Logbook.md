@@ -234,7 +234,7 @@ done
 ```
 
 ##March 3d 2016
-Late night of project work after work-work. Battled with the trimming script and learned some bash syntax along the way. I'd drafted a script that was kind of inefficient but me and Sailendra worked out the kinks over chat while pushing and pulling on git. In the end, we came up with this:
+Late night of project work after work-work. Battled with the trimming script and learned some bash syntax along the way. I'd drafted a script which looped over the files that was kind of inefficient because it just ran one job at a time, but me and Sailendra worked out the kinks over chat while pushing and pulling on git to get four jobs to run in parallell. In the end, we came up with this:
 
 ```
 ## Trimming

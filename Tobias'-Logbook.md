@@ -74,3 +74,18 @@ When we met today we decided for a meeting with Ron (which neither me nor Hugi c
 ![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/Subsample.idea.reads.png)
 
 So by now, Hugi and Sailendra started working on the script for running the trimming and mapping. Meanwhile I worked in excel to automate the calculations and graph generation for the sub sampling for when we can create a graph like the one above but for the number of **mapped reads** in every lane instead of reads. I based that automation on taking the read data and Sailendras original graph, modding it and calculating some extra good-to-have information like the percentage of total reads used for each sub sample. I also made some graphical things like color code the bars according to samples so it is ready to be used on the poster when that time comes.
+
+### Captain's log, stardate 1503.04 - Python coding, log file information retrieval
+
+The first thing we did today, as every day was to go over our strategy and our planning. We could conclude that the project has now reached the point where we can divide the project and code on our own for a while. I ended up with the task to retrieve the number of mapped reads from the STAR output log file and associate that to the corresponding bam file. Hugi (who started working on the sub sampling script) also wanted a header and layed out a good structure for the output file:
+
+# SAMPLE+TREATMENT
+BAM file name     NUMBER OF MAPPED READS
+BAM file name     NUMBER OF MAPPED READS
+# SAMPLE+TREATMENT
+BAM file name     NUMBER OF MAPPED READS
+BAM file name     NUMBER OF MAPPED READS
+
+So I started dusting of my programming skills which I have used very sparely since applied bioinformatics. I started working in PyCharm on my computer and after an hour of really irritating problems I switched to Sublime on the school computers with Linux. One drawback to that is that I won't update my git history as i program so I'll have to be weary of making any hastily changes. **NB:** I started out in bash and then realised I had to had to read, write, find files and what-not so I switched to python which better suits my programming skills.
+
+Writing this program was kind of hard and I had to learn a lot of new functions, mainly having to do with how to taking a **directory input** instead of just a file name and then **automatically search for bam/log files**. So now, about 5 hours later I have a finished script and have done some bug fixing from when putting the program on Uppmax where the program had some issues (or rather a mistake in my code which lead to reading bam files instead of looking into log files). I made some not-so-elegant solutions in my code which are not that robust to changes in structure and so on but to our purpose they should be sufficient and I also marked them with "### UNSTABLE SOLUTION, [comment]" so I can easily locate them and search for errors if we run into problems later.

@@ -264,3 +264,81 @@ done
 ```
 
 Sailendra had already run a script for SN_10 though, so we ended up removing it from the array before we submitted it to sbatch. Now we have a nice looping script that runs all lanes in parallell and can be adapted to any samples by just changing the data in the array (and possibly the substring logic). Smooth!
+
+##March 4th 2016
+We ran mapping on the rest of the files today. We also decided on a strategy for how to actually do the subsampling. I'm writing a script in python that can apply our subsampling strategy to any number of samples. Why are we doing this? Because we want to build a script that could be useful for finding different subsampling strategies for unevenly sequenced samples. Instead of manually subsampling based on out excel sheet, we could figure out the algorithm we're actually applying here. When I described how I though we could generalise the method we're using to be able to handle any similar dataset, Sailendra though that it might be useful and that he might be able to apply it to his project. Basically, the idea is to list the samples by average number of reads per replicate, then figures out where to apply a "cut" by comparing the averages. If averages of two samples differ by more than some predetermined number of reads, it "cuts" there based on the highest number of reads in the lower of the two sample groups. Here is a part of the script that describes the method, where the input is a list of bam files and read counts.
+
+```
+# Python code that will be called in a bash script container.
+# Clustering is calculated by first generating a dictionary of the bam files and then applying the algorithm.
+
+
+def generate_bam_dict():
+    bam_dict = {}
+    file_list = []
+    with open(bam_list) as f:
+        sample = ""
+        read_counts = []
+        for line in f:
+            line = line.strip()
+            if str.strip(line) != "":
+                if line[0] == "#":
+                    sample = line[1:]
+                    bam_dict[sample] = {}
+                    bam_dict[sample]["file_list"] = []
+                    read_counts = []
+                else:
+                    file_name = str.split(line)[0]
+                    read_count = int(float(str.split(line)[1]))
+                    read_counts.append(read_count)
+                    file_list.append([file_name, read_count])
+                    bam_dict[sample]["file_list"].append([file_name, read_count])
+                    bam_dict[sample]["average_read_count"] = sum(read_counts)/len(read_counts)
+                    bam_dict[sample]["lowest_read_count"] = min(read_counts)
+                    bam_dict[sample]["highest_read_count"] = max(read_counts)
+
+    return bam_dict, file_list
+
+
+def calculate_clustering(bam_dict, cut):
+    cut *= 1000000
+    tuples = []
+    cut_list = []
+    max_read_count = 0
+    for i, k in bam_dict.items():
+        tuples.append((k["average_read_count"], k["highest_read_count"]))
+    tuples.sort(key=lambda tup: tup[0])
+    last_average = tuples[0][0]
+    for i in tuples:
+        if i[0] - last_average > cut:
+            cut_list.append(max_read_count)
+        last_average = i[0]
+        max_read_count = i[1]
+    cut_list.append(max_read_count)
+    return cut_list
+
+
+# Outputs an array of arrays. Each array is a subsample scheme.
+# Each subsample scheme array contains one tuple per bam file.
+# Each tuple contains (filename, original read count, sub sample read count)
+
+
+def return_subsample_data():
+    bam_dict, file_list = generate_bam_dict()
+    cut_list = calculate_clustering(bam_dict, 20)
+    subsample_data = []
+
+    for cut in cut_list:
+        subsample = []
+        for file in file_list:
+            if file[1] <= cut:
+                bam_file = [file[0], file[1], file[1]]
+            else:
+                bam_file = [file[0], file[1], cut]
+            subsample.append(bam_file)
+        subsample_data.append(subsample)
+
+    return subsample_data
+```
+
+I'll describe it in more detail later, but more coding will have to wait. Now it's Friday night, and I need a beer.

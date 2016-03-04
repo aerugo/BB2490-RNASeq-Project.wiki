@@ -79,12 +79,14 @@ So by now, Hugi and Sailendra started working on the script for running the trim
 
 The first thing we did today, as every day was to go over our strategy and our planning. We could conclude that the project has now reached the point where we can divide the project and code on our own for a while. I ended up with the task to retrieve the number of mapped reads from the STAR output log file and associate that to the corresponding bam file. Hugi (who started working on the sub sampling script) also wanted a header and layed out a good structure for the output file:
 
+```
 # SAMPLE+TREATMENT
 BAM file name     NUMBER OF MAPPED READS
 BAM file name     NUMBER OF MAPPED READS
 # SAMPLE+TREATMENT
 BAM file name     NUMBER OF MAPPED READS
 BAM file name     NUMBER OF MAPPED READS
+```
 
 So I started dusting of my programming skills which I have used very sparely since applied bioinformatics. I started working in PyCharm on my computer and after an hour of really irritating problems I switched to Sublime on the school computers with Linux. One drawback to that is that I won't update my git history as i program so I'll have to be weary of making any hastily changes. **NB:** I started out in bash and then realised I had to had to read, write, find files and what-not so I switched to python which better suits my programming skills.
 

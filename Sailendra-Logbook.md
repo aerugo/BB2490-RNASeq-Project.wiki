@@ -408,4 +408,15 @@ An interesting observation from above data is that a lot of reads are without fe
 However, I still wanted to observe how does differential expression genes would be similar or differ in each of sample given that we use all of data to map reads to reference genome. For this I used DESeq2 R package. I chose DEseq2 because of following reasons: As suggested in [paper](http://napsu.karmitsa.fi/courses/seminar/Fatemehsadat.pdf) performed moderate in detection of differeintail expression however DESeq was  among the top methods were top methods. Recently DESeq package was updated to DESeq2. Hence I chose this method. The R script for performing differential expression analysis for 4 replciates of each 3 samples is [found here](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Differential_Expression_Subsample_4.R). For performing differential expression few unix manipulation was done in order to combine count data files for each of samples.
 
 The MA plots for individual samples are shown in the figure below
+
+![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN10_SB4.pdf)
+
 ![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN11_SB4.pdf)
+
+![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN12_SB4.pdf)
+
+From the above figures, we see that in each of the samples we see quite many differntial expressed genes (as expected) from the study. At 0.05% FDR, we observe 7747, 7557 and 6895 genes differential expressed in each of samples which to my understanding is quite a surprise as we expected variability in DE genes in each of samples as all have different mapped reads counts. 
+
+Following this, I also wanted to see what are the common DE genes in each of the samples. For this I used stricter criteria for significance. I considered only those genes with FDR rate of < 0.05% and foldchange of >= 1 . The venn diagram below shows the results of DE genes in all samples.
+
+https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/Venn_plot_genes.pdf

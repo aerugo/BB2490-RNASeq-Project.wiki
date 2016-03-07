@@ -409,11 +409,11 @@ However, I still wanted to observe how does differential expression genes would 
 
 The MA plots for individual samples are shown in the figure below
 
-![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN10_SB4.pdf)
+https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN10_SB4.pdf
 
-![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN11_SB4.pdf)
+https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN11_SB4.pdf
 
-![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN12_SB4.pdf)
+https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN12_SB4.pdf
 
 From the above figures, we see that in each of the samples we see quite many differntial expressed genes (as expected) from the study. At 0.05% FDR, we observe 7747, 7557 and 6895 genes differential expressed in each of samples which to my understanding is quite a surprise as we expected variability in DE genes in each of samples as all have different mapped reads counts. 
 

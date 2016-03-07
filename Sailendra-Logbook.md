@@ -307,3 +307,43 @@ For this Hugio worked to create a [bash script](https://github.com/aerugo/BB2490
 
 PS. I found this cool [one line unix](https://github.com/stephenturner/oneliners/blob/b9add3222d6b90d5f8182bb90392a12fbea466a0/README.md) command from Stephen Turner page.
 
+#Day 14 HTseq results and Differential expression analysis in subsample 4#
+
+
+Following mapping, I had run Htseq command in [batch script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Htseq.sh). Earlier there were some error in the codes and thus all the files were given same file output. However, this code was fixed which now gave us count data of individual BAM files. I had to wait for the subsampling of BAM files results from other group. In the mean time, for the subsampling of reads from BAM files, we had to figure out mapped reads in each of files. For this I worked a shell commmand to get unique mapped reads count from Log.final files in each of mapped reads. For this I used this simple command as:
+
+```shell
+grep  -w 'Uniquely mapped reads number' *Log.final.out > Unique_Mapped_reads_count.txt
+awk '{print $1 " " $7}' Unique_Mapped_reads_count.txt 
+```
+
+This simple command gave me number of unique mapped reads in each of BAM Files which is shown table below:
+```
+SN_10_LPS_CGATGT_L001Log.final.out: 27984420
+SN_10_LPS_CGATGT_L002Log.final.out: 24037227
+SN_10_LPS_CGATGT_L003Log.final.out: 23883611
+SN_10_LPS_CGATGT_L004Log.final.out: 22725111
+SN10_UNST_ATCACG_L001Log.final.out: 27022792
+SN10_UNST_ATCACG_L002Log.final.out: 21739371
+SN10_UNST_ATCACG_L003Log.final.out: 21708482
+SN10_UNST_ATCACG_L004Log.final.out: 20036772
+SN_11_LPS_TGACCA_L002Log.final.out: 106366733
+SN_11_LPS_TGACCA_L003Log.final.out: 104605059
+SN_11_LPS_TGACCA_L004Log.final.out: 95043186
+SN_11_LPS_TGACCA_L005Log.final.out: 79628385
+SN11_UNST_TTAGGC_L002Log.final.out: 56103640
+SN11_UNST_TTAGGC_L003Log.final.out: 56340513
+SN11_UNST_TTAGGC_L004Log.final.out: 52485100
+SN11_UNST_TTAGGC_L005Log.final.out: 42224429
+SN_12_LPS_GCCAAT_L003Log.final.out: 52388879
+SN_12_LPS_GCCAAT_L004Log.final.out: 49867225
+SN_12_LPS_GCCAAT_L005Log.final.out: 41136559
+SN_12_LPS_GCCAAT_L006Log.final.out: 44185763
+SN12_UNST_ACAGTG_L003Log.final.out: 41588869
+SN12_UNST_ACAGTG_L004Log.final.out: 39035203
+SN12_UNST_ACAGTG_L005Log.final.out: 32356423
+```
+
+This text file is manipulated in excel to give further more strata to our analysis. The number mapped reads in different lanes is shown in [figure](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Mapped_Reads.png) The above figure shows that the mapped reads similar pattern to that of our orignal data and our previous method of subsampling could be applicable to mapped BAM files as well albeit we now have to consider paired ends reads. hence original data is already divided to half now. However, it would be interesting to see how Differential expression and Allele specific expression would be affected by subsampling methodologies. 
+
+ 

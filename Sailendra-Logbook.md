@@ -351,23 +351,55 @@ This text file is manipulated in excel to give further more strata to our analys
 
 # HTseq count data and differential expression analysis using DESeq2 package in R 07 March 2016#
  
-I have submitted [HTseq script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Htseq.sh) in UPPMAX yesterday. SInce I had already run HTseq for single files, and expected quite some computational time to run in all of the samples. As expected, it took 15 hours to generate read count files for all lanes in our flowcells. Upon analyzing the individual count data files we find following statistics from each of lanes. 
+I have submitted [HTseq script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Htseq.sh) in UPPMAX yesterday. SInce I had already run HTseq for single files, and expected quite some computational time to run in all of the samples. As expected, it took 15 hours to generate read count files for all lanes in our flow cells. I considered as subsample 4 where we have taken all 100% of data for each of the sample . Upon careful analysis of each of samples in various lanes, I observe following characteristics in each of lanes which I consider as technical replicates for each biological samples.
 
 ```
-SN10_LPS_Subsample4
-               Gene_features LPS_Lane_1 LPS_Lane_2 LPS_Lane_3 LPS_Lane_4
+SN10_LPS_Subsample4 : Total genes --> 60680
+Gene_features LPS_Lane_1 LPS_Lane_2 LPS_Lane_3 LPS_Lane_4
 no_feature   12969349   13633401   15972208   13723065
 ambiguous     179379     188486     221606     189163
-Too_low_aQual      36690      39878      46747      43064
-Not_aligned          0          0          0          0
-Alignment_not_unique    5665604    5913134    6944930    5940254
+Too_low_aQual 36690      39878      46747      43064
+Not_aligned    0          0          0          0
+Alg_not_uni    5665604    5913134    6944930    5940254
 
-SN10_UNST_Subsample4
+SN10_UNST_Subsample4: Total genes --> 60680
  Gene_features UNST_Lane_1 UNST_Lane_2 UNST_Lane_3 UNST_Lane_4
  no_feature    11031414    11952402    14878790    11968475
  ambiguous      186529      201608      251225      201143
  too_low_aQual   34461       38940       48094       41208
  not_aligned      0           0           0           0
- alignment_not_unique     5032891     5421552     6759641     5426473
+ Ali_not_uni     5032891     5421552     6759641     5426473
+
+SN11_LPS_Subsample4: Total genes --> 60680
+Gene_features LPS_Lane_1 LPS_Lane_2 LPS_Lane_3 LPS_Lane_4
+no_feature   45099438   53827628   60267566   59254115
+ambiguous     664524     791840     880341     869983
+too_low_aQual  138393     165126     201053     188248
+not_aligned     0          0          0          0
+Ali_not_uni   9816659   11706493   13070699   12826068
+
+SN11_UNST_Subsample4: Total genes --> 60680
+Gene_features UNST_Lane_1 UNST_Lane_2 UNST_Lane_3 UNST_Lane_4
+no_feature    24083394    29939721    32022871    32147811
+ambiguous      384897      477213      506518      511522
+too_low_aQual   73223       90918      106185      100761
+not_aligned      0           0           0           0
+ali_not_uni    8342841    10350407    11010454    11061016
+
+SN12_LPS_Subsample4: Total genes --> 60680
+Gene_features LPS_Lane_1 LPS_Lane_2 LPS_Lane_3 LPS_Lane_4
+no_feature   25061926   23334518   29729264   28286196
+ambiguous     369110     343359     434829     414998
+too_low_aQual 75895      72275      94310      86887
+not_aligned    0          0          0          0
+ali_not_uni   5851228    5455250    6914649    6615399
+
+SN12_UNST_Subsample4
+Gene_features UNST_Lane_1 UNST_Lane_2 UNST_Lane_3 UNST_Lane_4
+no_feature    20545497    18583238    23890582    22425540
+ambiguous      313249      282305      363286      340897
+too_low_aQual  65700       60237       79245       71585
+not_aligned     0           0           0           0
+ali_not_uni   6292982     5704843     7284936     6892622
 
 ```

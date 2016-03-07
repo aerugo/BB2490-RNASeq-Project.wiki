@@ -407,7 +407,5 @@ An interesting observation from above data is that a lot of reads are without fe
 
 However, I still wanted to observe how does differential expression genes would be similar or differ in each of sample given that we use all of data to map reads to reference genome. For this I used DESeq2 R package. I chose DEseq2 because of following reasons: As suggested in [paper](http://napsu.karmitsa.fi/courses/seminar/Fatemehsadat.pdf) performed moderate in detection of differeintail expression however DESeq was  among the top methods were top methods. Recently DESeq package was updated to DESeq2. Hence I chose this method. The R script for performing differential expression analysis for 4 replciates of each 3 samples is [found here](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Differential_Expression_Subsample_4.R). For performing differential expression few unix manipulation was done in order to combine count data files for each of samples.
 
-The MA plots for indvidual samples are shown in the figure below
-![](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN10_SB4.pdf)
-![](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN11_SB4.pdf)
-![](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN12_SB4.pdf)
+The MA plots for individual samples are shown in the figure below
+![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN11_SB4.pdf)

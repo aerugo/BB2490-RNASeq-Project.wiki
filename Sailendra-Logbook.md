@@ -344,6 +344,8 @@ SN12_UNST_ACAGTG_L004Log.final.out: 39035203
 SN12_UNST_ACAGTG_L005Log.final.out: 32356423
 ```
 
-This text file is manipulated in excel to give further more strata to our analysis. The number mapped reads in different lanes is shown in [figure](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Mapped_Reads.png) The above figure shows that the mapped reads similar pattern to that of our orignal data and our previous method of subsampling could be applicable to mapped BAM files as well albeit we now have to consider paired ends reads. hence original data is already divided to half now. However, it would be interesting to see how Differential expression and Allele specific expression would be affected by subsampling methodologies. 
+This text file is manipulated in excel to give further more strata to our analysis. The number mapped reads in different lanes is shown in figure.
+![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Mapped_Reads.png)
+ The above figure shows that the mapped reads similar pattern to that of our orignal data and our previous method of subsampling could be applicable to mapped BAM files as well albeit we now have to consider paired ends reads. hence original data is already divided to half now. However, it would be interesting to see how Differential expression and Allele specific expression would be affected by subsampling methodologies. 
 
  

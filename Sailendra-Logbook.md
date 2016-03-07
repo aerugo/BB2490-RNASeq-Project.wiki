@@ -307,7 +307,7 @@ For this Hugio worked to create a [bash script](https://github.com/aerugo/BB2490
 
 PS. I found this cool [one line unix](https://github.com/stephenturner/oneliners/blob/b9add3222d6b90d5f8182bb90392a12fbea466a0/README.md) command from Stephen Turner page.
 
-#Day 14 HTseq results and Differential expression analysis in subsample 4#
+#Day 14 Calculating number of mapped reads and subsampling strategies in Mapped BAM files: 6th March 2016#
 
 
 Following mapping, I had run Htseq command in [batch script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Htseq.sh). Earlier there were some error in the codes and thus all the files were given same file output. However, this code was fixed which now gave us count data of individual BAM files. I had to wait for the subsampling of BAM files results from other group. In the mean time, for the subsampling of reads from BAM files, we had to figure out mapped reads in each of files. For this I worked a shell commmand to get unique mapped reads count from Log.final files in each of mapped reads. For this I used this simple command as:
@@ -348,4 +348,26 @@ This text file is manipulated in excel to give further more strata to our analys
 ![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/results/Mapped_Reads.png)
  The above figure shows that the mapped reads similar pattern to that of our orignal data and our previous method of subsampling could be applicable to mapped BAM files as well albeit we now have to consider paired ends reads. hence original data is already divided to half now. However, it would be interesting to see how Differential expression and Allele specific expression would be affected by subsampling methodologies. 
 
+
+# HTseq count data and differential expression analysis using DESeq2 package in R 07 March 2016#
  
+I have submitted [HTseq script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Htseq.sh) in UPPMAX yesterday. SInce I had already run HTseq for single files, and expected quite some computational time to run in all of the samples. As expected, it took 15 hours to generate read count files for all lanes in our flowcells. Upon analyzing the individual count data files we find following statistics from each of lanes. 
+
+```
+SN10_LPS_Subsample4
+               Gene_features LPS_Lane_1 LPS_Lane_2 LPS_Lane_3 LPS_Lane_4
+no_feature   12969349   13633401   15972208   13723065
+ambiguous     179379     188486     221606     189163
+Too_low_aQual      36690      39878      46747      43064
+Not_aligned          0          0          0          0
+Alignment_not_unique    5665604    5913134    6944930    5940254
+
+SN10_UNST_Subsample4
+ Gene_features UNST_Lane_1 UNST_Lane_2 UNST_Lane_3 UNST_Lane_4
+ no_feature    11031414    11952402    14878790    11968475
+ ambiguous      186529      201608      251225      201143
+ too_low_aQual   34461       38940       48094       41208
+ not_aligned      0           0           0           0
+ alignment_not_unique     5032891     5421552     6759641     5426473
+
+```

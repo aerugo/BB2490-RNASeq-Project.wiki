@@ -309,7 +309,6 @@ PS. I found this cool [one line unix](https://github.com/stephenturner/oneliners
 
 #Day 14 Calculating number of mapped reads and subsampling strategies in Mapped BAM files: 6th March 2016#
 
-
 Following mapping, I had run Htseq command in [batch script](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Htseq.sh). Earlier there were some error in the codes and thus all the files were given same file output. However, this code was fixed which now gave us count data of individual BAM files. I had to wait for the subsampling of BAM files results from other group. In the mean time, for the subsampling of reads from BAM files, we had to figure out mapped reads in each of files. For this I worked a shell commmand to get unique mapped reads count from Log.final files in each of mapped reads. For this I used this simple command as:
 
 ```shell
@@ -403,3 +402,12 @@ not_aligned     0           0           0           0
 ali_not_uni   6292982     5704843     7284936     6892622
 
 ```
+
+An interesting observation from above data is that a lot of reads are without features. That means HTseq is not able to place reads to unique gene position as defined by gene model "intersection" in above argument.
+
+However, I still wanted to observe how does differential expression genes would be similar or differ in each of sample given that we use all of data to map reads to reference genome. For this I used DESeq2 R package. I chose DEseq2 because of following reasons: As suggested in [paper](http://napsu.karmitsa.fi/courses/seminar/Fatemehsadat.pdf) performed moderate in detection of differeintail expression however DESeq was  among the top methods were top methods. Recently DESeq package was updated to DESeq2. Hence I chose this method. The R script for performing differential expression analysis for 4 replciates of each 3 samples is [found here](https://github.com/aerugo/BB2490-RNASeq-Project/blob/master/src/Differential_Expression_Subsample_4.R). For performing differential expression few unix manipulation was done in order to combine count data files for each of samples.
+
+The MA plots for indvidual samples are shown in the figure below
+![](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN10_SB4.pdf)
+![](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN11_SB4.pdf)
+![](https://cdn.rawgit.com/aerugo/BB2490-RNASeq-Project/master/results/MA_Plot_SN12_SB4.pdf)

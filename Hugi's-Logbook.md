@@ -268,10 +268,104 @@ Sailendra had already run a script for SN_10 though, so we ended up removing it 
 ##March 4th 2016
 We ran mapping on the rest of the files today. We also decided on a strategy for how to actually do the subsampling. I'm writing a script in python that can apply our subsampling strategy to any number of samples. Why are we doing this? Because we want to build a script that could be useful for finding different subsampling strategies for unevenly sequenced samples. Instead of manually subsampling based on out excel sheet, we could figure out the algorithm we're actually applying here. When I described how I though we could generalise the method we're using to be able to handle any similar dataset, Sailendra though that it might be useful and that he might be able to apply it to his project. Basically, the idea is to list the samples by average number of reads per replicate, then figures out where to apply a "cut" by comparing the averages. If averages of two samples differ by more than some predetermined number of reads, it "cuts" there based on the highest number of reads in the lower of the two sample groups. Here is a part of the script that describes the method, where the input is a list of bam files and read counts.
 
+I'll describe it in more detail later, but more coding will have to wait. Now it's Friday night, and I need a beer.
+
+## March 5th - March 8th
+Worked on the subsampling scripts in short bursts. I've had a lot of other work to do, so could only do short sprints of coding.
+
+## March 9th
+Discussed current state of project with Olof and the group. We will scrap ASE part of the project and focus on how subsampling affects differential expression analysis instead. In the afternoon, I finished the script.
+Basically, it's a three part affair: A python script does the calculations and string mangling to generate the subsampling schemes, a config.ini file takes arguments (should be done through command line later), and a bash script takes the python output and generates directories of subsampled bam files. Subsampling is done with samtools view. Because we don't want to copy large bam files unnecessarily, we use links to refernce files between subsample directories. Scripts in their current form are presented below:
+
+**Example data for bam files and mapped read counts:**
+```
+#person_1_treated_sample
+person_1_treated_sample_lane_1.bam 39000000
+person_1_treated_sample_lane_2.bam 34000000
+person_1_treated_sample_lane_3.bam 38000000
+person_1_treated_sample_lane_4.bam 29000000
+
+#person_1_untreated_sample
+person_1_untreated_sample_lane_1.bam 39000000
+person_1_untreated_sample_lane_2.bam 30000000
+person_1_untreated_sample_lane_3.bam 41000000
+person_1_untreated_sample_lane_4.bam 29000000
+
+#person_2_treated_sample
+person_2_treated_sample_lane_1.bam 130000000
+person_2_treated_sample_lane_2.bam 144000000
+person_2_treated_sample_lane_3.bam 168000000
+person_2_treated_sample_lane_4.bam 121000000
+
+#person_2_untreated_sample
+person_2_untreated_sample_lane_1.bam 60000000
+person_2_untreated_sample_lane_2.bam 70000000
+person_2_untreated_sample_lane_3.bam 75000000
+person_2_untreated_sample_lane_4.bam 80000000
+
+#person_3_treated_sample
+person_3_treated_sample_lane_1.bam 60000000
+person_3_treated_sample_lane_2.bam 63000000
+person_3_treated_sample_lane_3.bam 65000000
+person_3_treated_sample_lane_4.bam 61000000
+
+#person_3_untreated_sample
+person_3_untreated_sample_lane_1.bam 60000000
+person_3_untreated_sample_lane_2.bam 65000000
+person_3_untreated_sample_lane_3.bam 63000000
+person_3_untreated_sample_lane_4.bam 68000000
+```
+
+**config.ini file**
+```
+
+{
+
+#INSTRUCTIONS
+
+# Cut given in millions of reads, ie 20 for 20 M.
+# Smallest fraction is fraction of highest readcount in lowest cluster to be used for smallest subsample.
+# Bam list is a text file with bam file names and read counts, divided into samples.
+# Bam files must be listed as follows
+#               # Subsample_name_1
+#               # filename_1.bam    number_of_reads
+#               # filename_2.bam    number_of_reads
+#               ...
+#               # Subsample_name_2
+#               # filename_1.bam    number_of_reads
+#               # filename_2.bam    number_of_reads
+
+#VARIABLES
+
+"cut": '20',
+"smallest_fraction": '0.5',
+"bam_list": 'test_counts.txt'
+
+}
+
+```
+
+**Python script:**
 ```
 # Python code that will be called in a bash script container.
 # Clustering is calculated by first generating a dictionary of the bam files and then applying the algorithm.
 
+#! /usr/bin/env python3
+import os
+import sys
+
+
+# Parse arguments and get config data
+
+
+def read_config():
+    s = open(os.path.join(__location__, './config.ini'), 'r').read()
+    return eval(s)
+
+
+# Clustering is calculated by first generating a dictionary of the bam files and then applying the algorithm
+# generate_bam_dict returns two collections.
+# Bam_dict used by calculate_clustering, file_list used by return_subsample_data.
 
 def generate_bam_dict():
     bam_dict = {}
@@ -291,16 +385,18 @@ def generate_bam_dict():
                     file_name = str.split(line)[0]
                     read_count = int(float(str.split(line)[1]))
                     read_counts.append(read_count)
-                    file_list.append([file_name, read_count])
+                    file_list.append([file_name, read_count, sample])
                     bam_dict[sample]["file_list"].append([file_name, read_count])
-                    bam_dict[sample]["average_read_count"] = sum(read_counts)/len(read_counts)
+                    bam_dict[sample]["average_read_count"] = sum(read_counts) / len(read_counts)
                     bam_dict[sample]["lowest_read_count"] = min(read_counts)
                     bam_dict[sample]["highest_read_count"] = max(read_counts)
 
     return bam_dict, file_list
 
 
-def calculate_clustering(bam_dict, cut):
+# Calculates maximum read_count cut-off for each subsampling and outputs a list.
+
+def calculate_clustering(bam_dict, cut, fraction):
     cut *= 1000000
     tuples = []
     cut_list = []
@@ -309,6 +405,8 @@ def calculate_clustering(bam_dict, cut):
         tuples.append((k["average_read_count"], k["highest_read_count"]))
     tuples.sort(key=lambda tup: tup[0])
     last_average = tuples[0][0]
+    first_cut = float(fraction)*tuples[0][1]
+    cut_list.append(first_cut)  # First cut based on smallest_fraction in config file.
     for i in tuples:
         if i[0] - last_average > cut:
             cut_list.append(max_read_count)
@@ -320,25 +418,130 @@ def calculate_clustering(bam_dict, cut):
 
 # Outputs an array of arrays. Each array is a subsample scheme.
 # Each subsample scheme array contains one tuple per bam file.
-# Each tuple contains (filename, original read count, sub sample read count)
+# Each tuple contains (filename, original read count, sub sample read count, sample name)
+# Writes subsample scheme to a file which is read downstream in bash script.
 
-
-def return_subsample_data():
+def return_subsample_data(cut_input, fraction_of_smallest_cut):
     bam_dict, file_list = generate_bam_dict()
-    cut_list = calculate_clustering(bam_dict, 20)
+    cut_list = calculate_clustering(bam_dict, cut_input, fraction_of_smallest_cut)
     subsample_data = []
 
-    for cut in cut_list:
+    output = open(os.path.join(__location__, './subsample_scheme.txt'), 'w')
+
+    for i, cut in enumerate(cut_list):
+        output.write("@" + "subsample_" + str(i+1) + "\n")
         subsample = []
         for file in file_list:
             if file[1] <= cut:
                 bam_file = [file[0], file[1], file[1]]
+                output.write(bam_file[0] + " " + str(bam_file[1]) + " " + str(bam_file[2]) + " " + str(file[2]) + "\n")
             else:
                 bam_file = [file[0], file[1], cut]
+                output.write(bam_file[0] + " " + str(bam_file[1]) + " " + str(bam_file[2]) + " " + str(file[2]) + "\n")
             subsample.append(bam_file)
         subsample_data.append(subsample)
 
-    return subsample_data
+    return True
+
+
+if __name__ == "__main__":
+
+    __location__ = os.path.realpath(
+        os.path.join(os.getcwd(), os.path.dirname(__file__)))
+
+    # Loading config
+    CONFIG = read_config()
+    smallest_cut = int(CONFIG['cut'])
+    bam_list = str(os.path.join(__location__, CONFIG['bam_list']))
+    smallest_fraction = CONFIG['smallest_fraction']
+
+    data = return_subsample_data(smallest_cut, smallest_fraction)
+    if data:
+        sys.stdout.write("success")
 ```
 
-I'll describe it in more detail later, but more coding will have to wait. Now it's Friday night, and I need a beer.
+**Wrapper bash script:**
+```
+#! /bin/bash -l
+#SBATCH -A g2015056
+#SBATCH -t 40:00:00
+#SBATCH -J subsample
+#SBATCH -p core -n 4
+#SBATCH -C thin
+#SBATCH -e /proj/g2015056/nobackup/Subsample/subsample_err.txt
+#SBATCH -o /proj/g2015056/nobackup/Subsample/subsample_out.txt
+#SBATCH --mail-type=All
+#SBATCH --mail-user=sailendra.pradhananga@scilifelab.se
+
+# ------------------------
+# This script generates subsamples of a set of bam files in the input directory.
+# Subsamples and a log file are generated in the output directory.
+# Files to be processed must be listed in a separate file formatted as follows
+#               # Subsample_name_1
+#               # filename_1.bam    number_of_reads
+#               # filename_2.bam    number_of_reads
+#               ...
+#               # Subsample_name_2
+#               # filename_1.bam    number_of_reads
+#               # filename_2.bam    number_of_reads
+#               ...
+# Settings and path to list of bam file given in config.ini, which must be present in same file as python script.
+# ------------------------
+
+module load bioinfo-tools
+module add samtools
+
+output=/proj/g2015056/nobackup/Subsample/
+input=/proj/g2015056/proj5_ASE/BB2490-RNASeq-Project/data/star_mapping/20160304-starmapping
+output_subsample=${output}
+
+rm subsample_scheme.txt
+subsample_status=$(python generate_subsampling.py)
+
+if [ ${subsample_status} = "success" ]
+then
+    echo "Do you want to generate subsample files? Choose list to see overview."
+    select yn in "Yes" "No" "List"; do
+        case $yn in
+            Yes ) :; break;;
+            No ) exit;;
+            List ) less -FX subsample_scheme.txt; echo; echo "Do you want to generate subsample files? Choose list to see overview." ;;
+        esac
+    done
+else
+    exit
+fi
+
+now=$(date +"%m_%d_%Y")
+mkdir -p ${output}/${now}
+
+touch tempfile.txt
+printf "\n \n" >> tempfile.txt
+printf "Subsampling log\n" >> tempfile.txt
+
+while read p; do
+  if [[ $p == @subsample* ]]
+  then
+    mkdir -p ${output}/${now}/${p#?}
+    output_subsample=${output}/${now}/${p#?}
+  else
+    IFS=' ' read -ra line <<< "$p"
+    name=${line[0]}
+    original_count=${line[1]}
+    sample_count=${line[2]}
+    if [[ ${original_count} == ${sample_count} ]]
+    then
+        fraction=$(bc <<< "scale=4;$sample_count/$original_count")
+        echo "ln -s ${input}/${name} > ${output_subsample}/${name}"
+        printf "ln -s ${input}/${name} > ${output_subsample}/${name} \n" >> tempfile.txt # Should print command to tempfile
+    else
+        fraction=$(bc <<< "scale=4;$sample_count/$original_count")
+        echo "samtools view -b -s 0${fraction} ${input}/${name} > ${output_subsample}/${name}"
+        printf "samtools view -b -s 0${fraction} ${input}/${name} > ${output_subsample}/${name} \n" >> tempfile.txt
+    fi
+  fi
+done <subsample_scheme.txt
+
+cat subsample_scheme.txt tempfile.txt > ${output}/${now}/subsample_log.txt
+rm tempfile.txt
+```

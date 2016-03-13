@@ -435,7 +435,7 @@ I ran the script for subamspling and it seems to work (finger crossed.)
 ## March 13 2016 Understanding the effect of differential expression in four Subsamples schemes##
 
 Today, I worked with differential expression analysis of Subsampled data scheme. Earlier we have designed algorithm which would automatically, subsample uneven sequencing experiments such as RNA data from our study. To test our hypothesis, that subasampling would able to figure out sequencing depths that would be sufficent enough to sature differential expressed genes. Following running of subsampling python scripts we get a 4 subsampling schemes as shown in the table below where figures represents number of reads in each subsampling states.
-'''
+```
 @subsample_1
 SN10_UNST_ATCACG_L001Aligned.out.sam 27022792 13511396.0 SN10 UNST
 SN10_UNST_ATCACG_L002Aligned.out.sam 21739371 13511396.0 SN10 UNST
@@ -537,5 +537,4 @@ SN_12_LPS_GCCAAT_L003Aligned.out.sam 52388879 52388879 SN 12
 SN_12_LPS_GCCAAT_L004Aligned.out.sam 49867225 49867225 SN 12
 SN_12_LPS_GCCAAT_L005Aligned.out.sam 41136559 41136559 SN 12
 SN_12_LPS_GCCAAT_L006Aligned.out.sam 44185763 44185763 SN 12
-'''
-
+```

@@ -538,3 +538,9 @@ SN_12_LPS_GCCAAT_L004Aligned.out.sam 49867225 49867225 SN 12
 SN_12_LPS_GCCAAT_L005Aligned.out.sam 41136559 41136559 SN 12
 SN_12_LPS_GCCAAT_L006Aligned.out.sam 44185763 44185763 SN 12
 ```
+
+From the above table it can be deduced that our subsampling algorithm has provided us with various mapped reads in each of successive bam files following the cut of 10 million reads. One potential application of our algorithm could be down-sizing of large scale uneven sequencing studies where downstreaming analytical studies are dependent upon mapped reads depths.
+
+Following Generating random mapped bam from each subsampling scheme, I did run read count in interval. In retrospective, I should have downsized to look for ENSEMBL genes with protein coding biotype as in present study we have looked in other biotypes such as noncoding RNA, isotype transcripts, MicroRNA, etc. However, as our focus is to understanding the effect of subsampling on downstreaming analysis and partly we looked into all annotation in Gtf files from ENSEMBL GR38 versions. After running Htseq count data in individual subsampled bam files, we get raw count of reads in each of genes.
+
+ 

@@ -580,7 +580,7 @@ lapply(gobpres, head , n=5)
 Upon running the GENE Ontology for different subsamples we get following top 5 biological relevant process for different biological replicates subsamples:
 
 ### Subsample -1 ###  
-####Biological Function ####
+#### Biological Function ####
 ```
 $greater
                                                                     p.geomean stat.mean      p.val     q.val set.size       exp1
@@ -910,3 +910,6 @@ GO:0005096 GTPase activator activity                                            
 GO:0008047 enzyme activator activity                                                                                     2.318345 2.318345
 GO:0016614 oxidoreductase activity, acting on CH-OH group of donors                                                      2.294980 2.294980
 ```
+
+
+From the above results it can be said that while the mapped reads increased from Subsampling -3 to subsampling 4 in sample S11. However the overall process remained static as there were no novel processes identified. This effect might be caused as in SN11 subsample4 only reads for the treated samples was increased while other remained the same. One interesting observation was in Subsample-3 as expected Biological processes response to lipopolysaccharide to be one of lowest p-value identified processes. However it was not statistically significant. This might be as number of ENSEMBLE genes don't have counterpart ENTREZ ID which lead to unidentified biological process which might have lead to low p-value in this processes.

@@ -556,7 +556,7 @@ Following differential expressed genes from each subsampling strategies, I wante
 
 In order to start gene set enrichment analysis I have to figure annotate all the genes in differential expression analysis and furthermore given the plethora of annotation tools I decided to use [AnnotationDb](https://bioconductor.org/packages/release/bioc/html/AnnotationDbi.html). This package is based on Bioconductor annotation tools and this [AnnotationDb] (https://www.bioconductor.org/packages/3.3/bioc/vignettes/AnnotationDbi/inst/doc/IntroToAnnotationPackages.pdf) was used for annotation of genes in our study. Since we had used ENSEMBLE database for annotation of our genes. However we can also convert ENSEMBLE genes to Entrez genes using this package as well. Using library("org.Hs.eg.db") we annotated all the ENSEMBLE genes in our study for all the biological replicates. Since I thought it would be interesting to analyze Gene set enrichment study in biological, at first I did annotate all the genes in our study. Specific function mapID was used to map all the genes to ENSEMBLE and ENTREZ ID. 
 
-Now since all the genes are annotated I wanted to study how gene ontologies, specifically biological function are enriched in our study . For this I decided to use Generally Applicable Gene-set Enrichment for Pathway Analysis [GAGE] (http://bioconductor.org/packages/release/bioc/html/gage.html). As reported in [paper] (http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-161) GSA methods are superior as they can detect and use all expression data rather than using some cutoff threshold and these methods are based on previous knowledge of biological pathway and thus are continuously updated. R package from Bioconductor. Recently, the package has been [updated](https://www.bioconductor.org/packages/3.3/bioc/vignettes/gage/inst/doc/gage.pdf) and thus I want to try how would it suffice in our experiment. Gene ontologies are structured terminologies that describe the association go one product to one of biological, cellular or molecular functions from different species. In our case, I tried to look into biological functions as LPS and untreated samples. For gene ontology study we used the function go.sets.hs from GAGE package and specifically used Biological function for time being. The codes are updated in the R codes for differential expression . 
+Now since all the genes are annotated I wanted to study how gene ontologies, specifically biological function are enriched in our study . For this I decided to use Generally Applicable Gene-set Enrichment for Pathway Analysis [GAGE] (http://bioconductor.org/packages/release/bioc/html/gage.html). As reported in [paper] (http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-161) GSA methods are superior as they can detect and use all expression data rather than using some cutoff threshold and these methods are based on previous knowledge of biological pathway and thus are continuously updated. R package from Bioconductor. Recently, the package has been [updated](https://www.bioconductor.org/packages/3.3/bioc/vignettes/gage/inst/doc/gage.pdf) and thus I want to try how would it suffice in our experiment. Gene ontologies are structured terminologies that describe the association go one product to one of biological, cellular or molecular functions from different species. In our case, I tried to look into all the ontologies description and see any statistically significant values for LPS and untreated samples. For gene ontology study we used the function go.sets.hs from GAGE package and specifically used Biological function for time being. The codes are updated in the R codes for differential expression . 
 However, the basic chunk of the code is as follows
 
 ```R
@@ -579,7 +579,8 @@ lapply(gobpres, head , n=5)
 
 Upon running the GENE Ontology for different subsamples we get following top 5 biological relevant process for different biological replicates subsamples:
 
-### Subsample -1 ###
+### Subsample -1 ###  
+####Biological Function ####
 ```
 $greater
                                                                     p.geomean stat.mean      p.val     q.val set.size       exp1
@@ -605,16 +606,307 @@ GO:0051056 regulation of small GTPase mediated signal transduction  2.210973 2.2
 GO:0006909 phagocytosis                                             2.220913 2.220913
 GO:0050832 defense response to fungus                               2.330231 2.330231
 ```
+#### Cellular Function ####
 
-### Subsample -2 ####
 ```
+$greater
+                                     p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0030136 clathrin-coated vesicle 0.001628332  2.967483 0.001628332 0.7325048      144 0.001628332
+GO:0030135 coated vesicle          0.004528529  2.623394 0.004528529 0.7325048      191 0.004528529
+GO:0000323 lytic vacuole           0.006369607  2.498874 0.006369607 0.7325048      293 0.006369607
+GO:0005764 lysosome                0.006369607  2.498874 0.006369607 0.7325048      293 0.006369607
+GO:0030139 endocytic vesicle       0.010331939  2.327939 0.010331939 0.8098134      137 0.010331939
+
+$less
+                                             p.geomean stat.mean      p.val     q.val set.size       exp1
+GO:0005615 extracellular space              0.01698622 -2.124717 0.01698622 0.9731521      477 0.01698622
+GO:0009897 external side of plasma membrane 0.02917383 -1.902521 0.02917383 0.9731521      152 0.02917383
+GO:0009986 cell surface                     0.03119216 -1.867095 0.03119216 0.9731521      356 0.03119216
+GO:0000502 proteasome complex               0.05147990 -1.650077 0.05147990 0.9731521       64 0.05147990
+GO:0002102 podosome                         0.06439428 -1.579744 0.06439428 0.9731521       12 0.06439428
+
+$stats
+                                   stat.mean     exp1
+GO:0030136 clathrin-coated vesicle  2.967483 2.967483
+GO:0030135 coated vesicle           2.623394 2.623394
+GO:0000323 lytic vacuole            2.498874 2.498874
+GO:0005764 lysosome                 2.498874 2.498874
+GO:0030139 endocytic vesicle        2.327939 2.327939
 ```
 
-#### Subsample -3 ####
-```
-```
+#### Subsample -1 Molecular Function ####
 
-#### Subsample -4 ###
 ```
+$greater
+                                       p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0008047 enzyme activator activity 0.003963069  2.663583 0.003963069 0.8957027      340 0.003963069
+GO:0005096 GTPase activator activity 0.004411590  2.631486 0.004411590 0.8957027      211 0.004411590
+GO:0031406 carboxylic acid binding   0.006961766  2.478584 0.006961766 0.8957027      115 0.006961766
+GO:0019842 vitamin binding           0.007769068  2.461580 0.007769068 0.8957027       52 0.007769068
+GO:0030246 carbohydrate binding      0.007912597  2.429101 0.007912597 0.8957027      162 0.007912597
+
+$less
+                                                           p.geomean stat.mean        p.val       q.val set.size         exp1
+GO:0005125 cytokine activity                            2.812378e-06 -4.701632 2.812378e-06 0.002171156      126 2.812378e-06
+GO:0005126 cytokine receptor binding                    3.737883e-05 -4.043272 3.737883e-05 0.014428229      155 3.737883e-05
+GO:0070851 growth factor receptor binding               2.897242e-04 -3.567071 2.897242e-04 0.074555702       69 2.897242e-04
+GO:0008083 growth factor activity                       5.728310e-04 -3.339563 5.728310e-04 0.110556385       83 5.728310e-04
+GO:0004867 serine-type endopeptidase inhibitor activity 1.178830e-02 -2.312794 1.178830e-02 0.947981760       51 1.178830e-02
+
+$stats
+                                     stat.mean     exp1
+GO:0008047 enzyme activator activity  2.663583 2.663583
+GO:0005096 GTPase activator activity  2.631486 2.631486
+GO:0031406 carboxylic acid binding    2.478584 2.478584
+GO:0019842 vitamin binding            2.461580 2.461580
+GO:0030246 carbohydrate binding       2.429101 2.429101
+```
+In the above results, the greater and less represents the unregulated and down regulated process in Subsample -1 RNA sequencing processes. It is seen from the above results that there is no significant biological process  or Cellular function that are statistically significant. However, genes for molecular activity of cytokine activity, cytokine receptor binding and growth factor receptor binding are found to be statistically significant.
+
+
+
+### Subsample -2 ###
+#### Biological Processes ####
+```
+$greater
+                                                                     p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0006897 endocytosis                                             0.007311033  2.450238 0.007311033 0.9999618      311 0.007311033
+GO:0001937 negative regulation of endothelial cell proliferation   0.008343201  2.537840 0.008343201 0.9999618       16 0.008343201
+GO:0050832 defense response to fungus                              0.009195350  2.556602 0.009195350 0.9999618       12 0.009195350
+GO:0006909 phagocytosis                                            0.010822414  2.327022 0.010822414 0.9999618       83 0.010822414
+GO:0051056 regulation of small GTPase mediated signal transduction 0.018353570  2.093538 0.018353570 0.9999618      327 0.018353570
+
+$less
+                                                        p.geomean stat.mean        p.val     q.val set.size         exp1
+GO:0008284 positive regulation of cell proliferation 3.820405e-05 -3.976112 3.820405e-05 0.1479643      483 3.820405e-05
+GO:0007260 tyrosine phosphorylation of STAT protein  2.813845e-04 -3.636994 2.813845e-04 0.1857623       42 2.813845e-04
+GO:0007259 JAK-STAT cascade                          3.986991e-04 -3.436888 3.986991e-04 0.1857623       79 3.986991e-04
+GO:0060548 negative regulation of cell death         4.117187e-04 -3.356247 4.117187e-04 0.1857623      498 4.117187e-04
+GO:0035270 endocrine system development              4.473335e-04 -3.404940 4.473335e-04 0.1857623       73 4.473335e-04
+
+$stats
+                                                                   stat.mean     exp1
+GO:0006897 endocytosis                                              2.450238 2.450238
+GO:0001937 negative regulation of endothelial cell proliferation    2.537840 2.537840
+GO:0050832 defense response to fungus                               2.556602 2.556602
+GO:0006909 phagocytosis                                             2.327022 2.327022
+GO:0051056 regulation of small GTPase mediated signal transduction  2.093538 2.093538
 ```
  
+#### Cellular Processes ####
+```
+$greater
+                                     p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0000323 lytic vacuole           0.003396674  2.716727 0.003396674 0.7586157      296 0.003396674
+GO:0005764 lysosome                0.003396674  2.716727 0.003396674 0.7586157      296 0.003396674
+GO:0030136 clathrin-coated vesicle 0.004842228  2.603694 0.004842228 0.7586157      150 0.004842228
+GO:0005773 vacuole                 0.008541062  2.390698 0.008541062 0.8201224      357 0.008541062
+GO:0030139 endocytic vesicle       0.009157799  2.373732 0.009157799 0.8201224      141 0.009157799
+
+$less
+                                             p.geomean stat.mean      p.val     q.val set.size       exp1
+GO:0009897 external side of plasma membrane 0.02847077 -1.913120 0.02847077 0.9517409      153 0.02847077
+GO:0005921 gap junction                     0.03749224 -1.863972 0.03749224 0.9517409       13 0.03749224
+GO:0009986 cell surface                     0.04486892 -1.699462 0.04486892 0.9517409      369 0.04486892
+GO:0000502 proteasome complex               0.04822906 -1.682936 0.04822906 0.9517409       64 0.04822906
+GO:0048471 perinuclear region of cytoplasm  0.04873187 -1.659204 0.04873187 0.9517409      404 0.04873187
+
+$stats
+                                   stat.mean     exp1
+GO:0000323 lytic vacuole            2.716727 2.716727
+GO:0005764 lysosome                 2.716727 2.716727
+GO:0030136 clathrin-coated vesicle  2.603694 2.603694
+GO:0005773 vacuole                  2.390698 2.390698
+GO:0030139 endocytic vesicle        2.373732 2.373732
+```
+
+#### Molecular Processes ####
+```
+$greater
+                                       p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0030246 carbohydrate binding      0.005599807  2.554235 0.005599807 0.9422249      171 0.005599807
+GO:0005096 GTPase activator activity 0.005845559  2.532637 0.005845559 0.9422249      213 0.005845559
+GO:0019842 vitamin binding           0.007053252  2.497124 0.007053252 0.9422249       54 0.007053252
+GO:0008047 enzyme activator activity 0.007331495  2.447141 0.007331495 0.9422249      342 0.007331495
+GO:0031406 carboxylic acid binding   0.010244873  2.332955 0.010244873 0.9422249      121 0.010244873
+
+$less
+                                             p.geomean stat.mean        p.val        q.val set.size         exp1
+GO:0005125 cytokine activity              7.706365e-07 -4.982313 7.706365e-07 0.0006057203      134 7.706365e-07
+GO:0005126 cytokine receptor binding      1.125742e-05 -4.333161 1.125742e-05 0.0044241671      162 1.125742e-05
+GO:0070851 growth factor receptor binding 2.010872e-04 -3.669444 2.010872e-04 0.0526848484       71 2.010872e-04
+GO:0008083 growth factor activity         3.328380e-04 -3.491349 3.328380e-04 0.0654026590       91 3.328380e-04
+GO:0051082 unfolded protein binding       1.465956e-02 -2.195711 1.465956e-02 0.9316540531      108 1.465956e-02
+
+$stats
+                                     stat.mean     exp1
+GO:0030246 carbohydrate binding       2.554235 2.554235
+GO:0005096 GTPase activator activity  2.532637 2.532637
+GO:0019842 vitamin binding            2.497124 2.497124
+GO:0008047 enzyme activator activity  2.447141 2.447141
+GO:0031406 carboxylic acid binding    2.332955 2.332955
+```
+
+### Subsample -3 ###
+##### Biological Processes ####
+```
+$greater
+                                               p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0050832 defense response to fungus        0.007807187  2.628502 0.007807187 0.9997141       12 0.007807187
+GO:0006897 endocytosis                       0.010514297  2.314833 0.010514297 0.9997141      315 0.010514297
+GO:0006909 phagocytosis                      0.011569661  2.300735 0.011569661 0.9997141       83 0.011569661
+GO:0034308 primary alcohol metabolic process 0.012848795  2.415540 0.012848795 0.9997141       11 0.012848795
+GO:0048488 synaptic vesicle endocytosis      0.017277934  2.197748 0.017277934 0.9997141       19 0.017277934
+
+$less
+                                                       p.geomean stat.mean        p.val     q.val set.size         exp1
+GO:0032496 response to lipopolysaccharide           0.0002858916 -3.490099 0.0002858916 0.1908957      174 0.0002858916
+GO:0007259 JAK-STAT cascade                         0.0005350738 -3.346286 0.0005350738 0.1908957       83 0.0005350738
+GO:0035270 endocrine system development             0.0005461897 -3.346140 0.0005461897 0.1908957       74 0.0005461897
+GO:0007260 tyrosine phosphorylation of STAT protein 0.0005485935 -3.417990 0.0005485935 0.1908957       45 0.0005485935
+GO:0071396 cellular response to lipid               0.0006645751 -3.242895 0.0006645751 0.1908957      185 0.0006645751
+
+$stats
+                                             stat.mean     exp1
+GO:0050832 defense response to fungus         2.628502 2.628502
+GO:0006897 endocytosis                        2.314833 2.314833
+GO:0006909 phagocytosis                       2.300735 2.300735
+GO:0034308 primary alcohol metabolic process  2.415540 2.415540
+GO:0048488 synaptic vesicle endocytosis       2.197748 2.197748
+```
+
+#### Cellular Processes ####
+```
+                                     p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0000323 lytic vacuole           0.003720286  2.685898 0.003720286 0.7681170      303 0.003720286
+GO:0005764 lysosome                0.003720286  2.685898 0.003720286 0.7681170      303 0.003720286
+GO:0030136 clathrin-coated vesicle 0.004861500  2.601542 0.004861500 0.7681170      157 0.004861500
+GO:0030139 endocytic vesicle       0.008089280  2.420038 0.008089280 0.7797278      142 0.008089280
+GO:0005773 vacuole                 0.008224977  2.404548 0.008224977 0.7797278      364 0.008224977
+
+$less
+                                             p.geomean stat.mean      p.val    q.val set.size       exp1
+GO:0005921 gap junction                     0.02110719 -2.115232 0.02110719 0.949946       18 0.02110719
+GO:0009897 external side of plasma membrane 0.02746939 -1.928693 0.02746939 0.949946      157 0.02746939
+GO:0005922 connexon complex                 0.03008398 -2.005823 0.03008398 0.949946       11 0.03008398
+GO:0009986 cell surface                     0.03665671 -1.793859 0.03665671 0.949946      380 0.03665671
+GO:0000502 proteasome complex               0.04927252 -1.672326 0.04927252 0.949946       64 0.04927252
+
+$stats
+                                   stat.mean     exp1
+GO:0000323 lytic vacuole            2.685898 2.685898
+GO:0005764 lysosome                 2.685898 2.685898
+GO:0030136 clathrin-coated vesicle  2.601542 2.601542
+GO:0030139 endocytic vesicle        2.420038 2.420038
+GO:0005773 vacuole                  2.404548 2.404548
+```
+
+#### Molecular Processes ####
+```
+$greater
+                                                                      p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0030246 carbohydrate binding                                     0.006589533  2.495221 0.006589533 0.9447524      175 0.006589533
+GO:0005096 GTPase activator activity                                0.006647589  2.486263 0.006647589 0.9447524      217 0.006647589
+GO:0008047 enzyme activator activity                                0.008989119  2.371941 0.008989119 0.9447524      348 0.008989119
+GO:0016614 oxidoreductase activity, acting on CH-OH group of donors 0.010780720  2.316500 0.010780720 0.9447524      104 0.010780720
+GO:0031406 carboxylic acid binding                                  0.011967694  2.272252 0.011967694 0.9447524      126 0.011967694
+
+$less
+                                             p.geomean stat.mean        p.val        q.val set.size         exp1
+GO:0005125 cytokine activity              8.631954e-07 -4.947054 8.631954e-07 0.0006948723      142 8.631954e-07
+GO:0005126 cytokine receptor binding      1.090065e-05 -4.336833 1.090065e-05 0.0043875129      169 1.090065e-05
+GO:0070851 growth factor receptor binding 9.849362e-05 -3.863617 9.849362e-05 0.0264291216       76 9.849362e-05
+GO:0008083 growth factor activity         3.131514e-04 -3.501047 3.131514e-04 0.0630217216      100 3.131514e-04
+GO:0022829 wide pore channel activity     7.882259e-03 -2.588412 7.882259e-03 0.9229356532       14 7.882259e-03
+
+$stats
+                                                                    stat.mean     exp1
+GO:0030246 carbohydrate binding                                      2.495221 2.495221
+GO:0005096 GTPase activator activity                                 2.486263 2.486263
+GO:0008047 enzyme activator activity                                 2.371941 2.371941
+GO:0016614 oxidoreductase activity, acting on CH-OH group of donors  2.316500 2.316500
+GO:0031406 carboxylic acid binding                                   2.272252 2.272252
+```
+
+### Subsample -4 ###
+##### Biological Processes ####
+```
+$greater
+                                               p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0050832 defense response to fungus        0.008741389  2.574763 0.008741389 0.9996645       12 0.008741389
+GO:0006897 endocytosis                       0.009809856  2.341149 0.009809856 0.9996645      314 0.009809856
+GO:0006909 phagocytosis                      0.012173320  2.280469 0.012173320 0.9996645       83 0.012173320
+GO:0034308 primary alcohol metabolic process 0.013108716  2.405302 0.013108716 0.9996645       11 0.013108716
+GO:0048488 synaptic vesicle endocytosis      0.019457965  2.144443 0.019457965 0.9996645       19 0.019457965
+
+$less
+                                                       p.geomean stat.mean        p.val     q.val set.size         exp1
+GO:0032496 response to lipopolysaccharide           0.0003355438 -3.445491 0.0003355438 0.1868743      172 0.0003355438
+GO:0007259 JAK-STAT cascade                         0.0004951764 -3.369140 0.0004951764 0.1868743       83 0.0004951764
+GO:0007260 tyrosine phosphorylation of STAT protein 0.0004993629 -3.447187 0.0004993629 0.1868743       45 0.0004993629
+GO:0035270 endocrine system development             0.0005398883 -3.349360 0.0005398883 0.1868743       74 0.0005398883
+GO:0071396 cellular response to lipid               0.0007066937 -3.224581 0.0007066937 0.1868743      185 0.0007066937
+
+$stats
+                                             stat.mean     exp1
+GO:0050832 defense response to fungus         2.574763 2.574763
+GO:0006897 endocytosis                        2.341149 2.341149
+GO:0006909 phagocytosis                       2.280469 2.280469
+GO:0034308 primary alcohol metabolic process  2.405302 2.405302
+GO:0048488 synaptic vesicle endocytosis       2.144443 2.144443
+
+```
+
+#### Cellular Processes ####
+```
+$greater
+                                     p.geomean stat.mean       p.val     q.val set.size        exp1
+GO:0000323 lytic vacuole           0.003583102  2.698674 0.003583102 0.6582352      300 0.003583102
+GO:0005764 lysosome                0.003583102  2.698674 0.003583102 0.6582352      300 0.003583102
+GO:0030136 clathrin-coated vesicle 0.004174853  2.654620 0.004174853 0.6582352      156 0.004174853
+GO:0005773 vacuole                 0.008187307  2.406280 0.008187307 0.8489898      361 0.008187307
+GO:0030139 endocytic vesicle       0.010334110  2.327744 0.010334110 0.8489898      141 0.010334110
+
+$less
+                                             p.geomean stat.mean      p.val     q.val set.size       exp1
+GO:0005921 gap junction                     0.02060227 -2.126883 0.02060227 0.9519007       18 0.02060227
+GO:0009897 external side of plasma membrane 0.02825196 -1.916393 0.02825196 0.9519007      156 0.02825196
+GO:0005922 connexon complex                 0.02878450 -2.030029 0.02878450 0.9519007       11 0.02878450
+GO:0000502 proteasome complex               0.05065164 -1.658523 0.05065164 0.9519007       64 0.05065164
+GO:0009986 cell surface                     0.05226120 -1.625685 0.05226120 0.9519007      376 0.05226120
+
+$stats
+                                   stat.mean     exp1
+GO:0000323 lytic vacuole            2.698674 2.698674
+GO:0005764 lysosome                 2.698674 2.698674
+GO:0030136 clathrin-coated vesicle  2.654620 2.654620
+GO:0005773 vacuole                  2.406280 2.406280
+GO:0030139 endocytic vesicle        2.327744 2.327744
+```
+
+#### Molecular Processes ####
+```
+$greater
+                                                                                                                          p.geomean stat.mean       p.val    q.val set.size        exp1
+GO:0016894 endonuclease activity, active with either ribo- or deoxyribonucleic acids and producing 3'-phosphomonoesters 0.006097157  2.730050 0.006097157 0.939905       14 0.006097157
+GO:0030246 carbohydrate binding                                                                                         0.006694199  2.489639 0.006694199 0.939905      174 0.006694199
+GO:0005096 GTPase activator activity                                                                                    0.007975348  2.419834 0.007975348 0.939905      216 0.007975348
+GO:0008047 enzyme activator activity                                                                                    0.010366378  2.318345 0.010366378 0.939905      347 0.010366378
+GO:0016614 oxidoreductase activity, acting on CH-OH group of donors                                                     0.011395450  2.294980 0.011395450 0.939905      104 0.011395450
+
+$less
+                                             p.geomean stat.mean        p.val        q.val set.size         exp1
+GO:0005125 cytokine activity              1.052495e-06 -4.902969 1.052495e-06 0.0008462057      142 1.052495e-06
+GO:0005126 cytokine receptor binding      1.236785e-05 -4.306552 1.236785e-05 0.0049718743      169 1.236785e-05
+GO:0070851 growth factor receptor binding 1.136057e-04 -3.825226 1.136057e-04 0.0304463379       75 1.136057e-04
+GO:0008083 growth factor activity         4.351051e-04 -3.405550 4.351051e-04 0.0874561234       99 4.351051e-04
+GO:0022829 wide pore channel activity     7.930748e-03 -2.586898 7.930748e-03 0.9198389115       14 7.930748e-03
+
+$stats
+                                                                                                                        stat.mean     exp1
+GO:0016894 endonuclease activity, active with either ribo- or deoxyribonucleic acids and producing 3'-phosphomonoesters  2.730050 2.730050
+GO:0030246 carbohydrate binding                                                                                          2.489639 2.489639
+GO:0005096 GTPase activator activity                                                                                     2.419834 2.419834
+GO:0008047 enzyme activator activity                                                                                     2.318345 2.318345
+GO:0016614 oxidoreductase activity, acting on CH-OH group of donors                                                      2.294980 2.294980
+```

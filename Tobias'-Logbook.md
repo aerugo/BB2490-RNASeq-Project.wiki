@@ -17,7 +17,7 @@ Today I've created a facebook group for communicating with the group. More impor
 
 Today we've presented our projects to the other groups and also listened to the other group presentations about their project. After that rather short session we had a meeting with Olof (our supervisor) and discussed the project description a little more. As a last thing for the group today, we talked a little about what I can do this weekend to make up for my upcoming lab week. It was decided I should look into studies regarding what software to use ans also I should try to find out more about the hypothesis about reaching sequencing saturation.
 
-Supplemental: I did some minor searching on PubMed to try and find out more about the hypothesis of depths saturation but did not find anything relevant. 
+**Supplemental:** I did some minor searching on PubMed to try and find out more about the hypothesis of depths saturation but did not find anything relevant. 
 
 ### Captains log, stardate 1602.21 - Literature study
 

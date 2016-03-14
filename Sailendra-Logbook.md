@@ -550,5 +550,71 @@ The first issue regarding having large scale sequencing projects was handling an
 From the early analysis Scheme it is observed that there is no substantial increase in differential expressed genes from subsampling 3 to subsampling 4 in sample SN11. It has to be noted that this effect can be only observed in Sample SN11 as all other sample reads are already used up in each subsampling schheme.It is seen that on biological replicates the number of differentially expressed genes increased from merger 2527 to 2580 when the number of mapped reads ratio  was increased from 0.56 to 1 of total reads mapped. This might be due to saturation of reads in the featured ENSEMBL genes in GTF format. 
 Other possible explanation for this small increase could be unequal sequencing in two condition. Although there is steep increase in mapped reads in subsampling scheme in LPS condition, all of Unstimulated reads for SN11 have been already used up for SN11. Thus it can be safely presumed that for this sequencing experiments Subsampling 3 would be most give most optimum differentially expression. However, since we have no idea about golden truth our methods could result into false positive results. 
 
+## Getting Gene ontologies and Pathway analysis of Differentially expressed genes from different subsampling schemes ##
 
+Following differential expressed genes from each subsampling strategies, I wanted to observe how do these related to pathway analysis as it is hard to account real effect of subsampling based on count of differential expressed genes. Thus, to further delve into these differential expressed genes, I started to look into gene enrichment analysis. Basically, gene enrichment analysis is based on principal of gene set enrichment study which provide mechanistic and functional analysis of RNA sequencing results. Gene set study are based on related genes which are similar functions. My hypothesis was based on intuition that if we are able to present any LPS associated pathway on our differentially expressed genes then that would in part validate our approach.  
+
+In order to start gene set enrichment analysis I have to figure annotate all the genes in differential expression analysis and furthermore given the plethora of annotation tools I decided to use [AnnotationDb](https://bioconductor.org/packages/release/bioc/html/AnnotationDbi.html). This package is based on Bioconductor annotation tools and this [AnnotationDb] (https://www.bioconductor.org/packages/3.3/bioc/vignettes/AnnotationDbi/inst/doc/IntroToAnnotationPackages.pdf) was used for annotation of genes in our study. Since we had used ENSEMBLE database for annotation of our genes. However we can also convert ENSEMBLE genes to Entrez genes using this package as well. Using library("org.Hs.eg.db") we annotated all the ENSEMBLE genes in our study for all the biological replicates. Since I thought it would be interesting to analyze Gene set enrichment study in biological, at first I did annotate all the genes in our study. Specific function mapID was used to map all the genes to ENSEMBLE and ENTREZ ID. 
+
+Now since all the genes are annotated I wanted to study how gene ontologies, specifically biological function are enriched in our study . For this I decided to use Generally Applicable Gene-set Enrichment for Pathway Analysis [GAGE] (http://bioconductor.org/packages/release/bioc/html/gage.html). As reported in [paper] (http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-161) GSA methods are superior as they can detect and use all expression data rather than using some cutoff threshold and these methods are based on previous knowledge of biological pathway and thus are continuously updated. R package from Bioconductor. Recently, the package has been [updated](https://www.bioconductor.org/packages/3.3/bioc/vignettes/gage/inst/doc/gage.pdf) and thus I want to try how would it suffice in our experiment. Gene ontologies are structured terminologies that describe the association go one product to one of biological, cellular or molecular functions from different species. In our case, I tried to look into biological functions as LPS and untreated samples. For gene ontology study we used the function go.sets.hs from GAGE package and specifically used Biological function for time being. The codes are updated in the R codes for differential expression . 
+However, the basic chunk of the code is as follows
+
+```R
+library(pathview)
+library(gage)
+library(gageData)
+
+data(go.sets.hs)
+data(go.subs.hs)
+lapply(go.subs.hs, head)
+
+foldchanges = res_clean$log2FoldChange
+names(foldchanges) = res_clean$entrez
+head(foldchanges)
+
+gobpsets = go.sets.hs[go.subs.hs$BP]  ## Biological function 
+gobpres = gage(foldchanges, gsets=gobpsets, same.dir=TRUE)
+lapply(gobpres, head , n=5)
+```
+
+Upon running the GENE Ontology for different subsamples we get following top 5 biological relevant process for different biological replicates subsamples:
+
+### Subsample -1 ###
+```
+$greater
+                                                                    p.geomean stat.mean      p.val     q.val set.size       exp1
+GO:0006897 endocytosis                                             0.01162619  2.276611 0.01162619 0.9999679      300 0.01162619
+GO:0001937 negative regulation of endothelial cell proliferation   0.01252678  2.381482 0.01252678 0.9999679       16 0.01252678
+GO:0051056 regulation of small GTPase mediated signal transduction 0.01370473  2.210973 0.01370473 0.9999679      323 0.01370473
+GO:0006909 phagocytosis                                            0.01415359  2.220913 0.01415359 0.9999679       81 0.01415359
+GO:0050832 defense response to fungus                              0.01535412  2.330231 0.01535412 0.9999679       12 0.01535412
+
+$less
+                                                                p.geomean stat.mean        p.val     q.val set.size         exp1
+GO:0008284 positive regulation of cell proliferation         3.209993e-05 -4.019439 3.209993e-05 0.1223008      462 3.209993e-05
+GO:0060548 negative regulation of cell death                 2.528188e-04 -3.491158 2.528188e-04 0.1754768      483 2.528188e-04
+GO:0032496 response to lipopolysaccharide                    3.239120e-04 -3.457372 3.239120e-04 0.1754768      167 3.239120e-04
+GO:0007260 tyrosine phosphorylation of STAT protein          4.345223e-04 -3.511600 4.345223e-04 0.1754768       40 4.345223e-04
+GO:0002285 lymphocyte activation involved in immune response 5.309681e-04 -3.344527 5.309681e-04 0.1754768       81 5.309681e-04
+
+$stats
+                                                                   stat.mean     exp1
+GO:0006897 endocytosis                                              2.276611 2.276611
+GO:0001937 negative regulation of endothelial cell proliferation    2.381482 2.381482
+GO:0051056 regulation of small GTPase mediated signal transduction  2.210973 2.210973
+GO:0006909 phagocytosis                                             2.220913 2.220913
+GO:0050832 defense response to fungus                               2.330231 2.330231
+```
+
+### Subsample -2 ####
+```
+```
+
+#### Subsample -3 ####
+```
+```
+
+#### Subsample -4 ###
+```
+```
  

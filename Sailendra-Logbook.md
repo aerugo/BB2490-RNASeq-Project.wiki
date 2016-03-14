@@ -543,7 +543,7 @@ From the above table it can be deduced that our subsampling algorithm has provid
 
 Following Generating random mapped bam from each subsampling scheme, I did run read count in interval. In retrospective, I should have downsized to look for ENSEMBL genes with protein coding biotype as in present study we have looked in other biotypes such as noncoding RNA, isotype transcripts, MicroRNA, etc. However, as our focus is to understanding the effect of subsampling on downstreaming analysis and partly we looked into all annotation in Gtf files from ENSEMBL GR38 versions. After running Htseq count data in individual subsampled bam files, we get raw count of reads in each of genes.
 
-#Probable Results Section from our study#
+## Probable Results Section from our study ##
 
 The first issue regarding having large scale sequencing projects was handling and designing downstreaming analysis scheme. Considering each lanes as technical replicates for each samples and considering each samples as biological replicates ( although it is not true as biological samples implicates different biological pieces from same samples) we end up with 4 technical replicates and 3 biological replicates. Thus, considering this scheme I considered differential expression analysis for each sample in 4 technical replicates and 3 biological replicates in each subsampling scheme. Thus, it means we have to do at least 5 differential expression for each subsample scheme, As have been outlined in project, I expected a saturation level after some subsampling methods.
 

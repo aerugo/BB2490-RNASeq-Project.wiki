@@ -40,7 +40,7 @@ doi: 10.1038/srep21134
 
 **NB:** I've been busy cultivating cells this week so I havn't had time to work on the project and therefore worked the weekend before and will also put in some extra work the coming weekend.
 
-### Captains log, stardate 1502.26 - Seminar, project discussion and initial runs
+### Captains log, stardate 1602.26 - Seminar, project discussion and initial runs
 
 The first thing today was attending to the seminar and also presenting our progress since last Friday. During this time, Sailendra also briefed me on what he and Hugi did last Tuesday to make sure I did not miss anything important when reading their results/diaries. We had some minor discussion regarding our problems with Johannes Alneberg.
 
@@ -57,17 +57,17 @@ One of the articles also mentioned some things about sequencing depths and more 
 
 The last thing I did was to star looking at how GeneiASE works, what it does and what makes it interesting. So far I've gotten some information like: it **compensates for mapping bias** by using a modified binomial distribution, it analyses the icd-ASE which means it cannot only see which allele is expressed more but also make a comparison between two individual conditions. So basically it produces the allelic inbalance for a specific alles whilst also seeing how that balance changes between conditions. By now I have to start to dig into the supplemental information in order to find out more about the method GeneIASE uses to counteract the mapping bias and hopefully we can have a discussion about it at our next meeting with Olof.
 
-### Captain's log, stardate 1502.29 - No meeting
+### Captain's log, stardate 1602.29 - No meeting
 
 Olof was sick today and therefore could not have a meeting with us, so we postponed the meeting to tuesday.
 
-### Captain's log, stardate 1503.01 - No meeting this time either
+### Captain's log, stardate 1603.01 - No meeting this time either
 
 Olof is still sick but he urged us to have email any questions and he also put us in contact with one of his master thesis students, Ron. We'll probably talk about that on Wednesday.
 
 ## Week three
 
-### Captain's log, stardate 1503.02 - Sub sampling strategy and automating graph generation
+### Captain's log, stardate 1603.02 - Sub sampling strategy and automating graph generation
 
 When we met today we decided for a meeting with Ron (which neither me nor Hugi could attend to so Sailendra will be going, he had already talked to Ron and decided on a time to meet) and started going over our strategy for sub sampling. We discussed a lot of different options and also a lot about when to actually perform the sub samplings and in that discussion included the computational time needed in order to go for that workflow. In the end we decided that we cannot sub sample before mapping since it would take too much time (based on the initial run of mapping 15 million reads). Something that also had a large impact on this decision was that it was believed that the **mapping should not skew the results** since the mapping is performed individually for each read and so, the amount of reads should have no effect if or where a specific read gets mapped. We also decided on the sub sampling strategy, to take **"absolute"** limits based on where there are imbalances in the sequencing depths, see the picture below. The first sub sample maximum read limit corresponds to **10 000 000** reads (an **arbitrary number**), the second corresponds to the highest amount of reads in the first sample (aka the **sample  with the lowest sequencing depths**), the third corresponds to the highest amount of reads in the second sample (aka the **middle ground in the most unbalanced sample**) and the fourth correspond to **100 %** of the reads.
 
@@ -75,7 +75,7 @@ When we met today we decided for a meeting with Ron (which neither me nor Hugi c
 
 So by now, Hugi and Sailendra started working on the script for running the trimming and mapping. Meanwhile I worked in excel to automate the calculations and graph generation for the sub sampling for when we can create a graph like the one above but for the number of **mapped reads** in every lane instead of reads. I based that automation on taking the read data and Sailendras original graph, modding it and calculating some extra good-to-have information like the percentage of total reads used for each sub sample. I also made some graphical things like color code the bars according to samples so it is ready to be used on the poster when that time comes.
 
-### Captain's log, stardate 1503.04 - Python coding, log file information retrieval
+### Captain's log, stardate 1603.04 - Python coding, log file information retrieval
 
 The first thing we did today, as every day was to go over our strategy and our planning. We could conclude that the project has now reached the point where we can divide the project and code on our own for a while. I ended up with the task to retrieve the number of mapped reads from the STAR output log file and associate that to the corresponding bam file. Hugi (who started working on the sub sampling script) also wanted a header and layed out a good structure for the output file:
 
@@ -96,12 +96,26 @@ Supplemental: The last thing I did was some testing on the Uppmax server and ask
 
 PS. I also found and installed MobaXterm on my computer which allows me to start a local terminal in windows \=(^.^)=/
 
-### Captain's log 1503.06 - Minor update
+### Captain's log 1603.06 - Minor update
 
 This evening I checked in on my script in order to see if I missed something when I wrote it. I discovered some minor errors/unclear things in my documentation so I fixed them. I also tested the script on the same mapping directory as two days ago and this time it was back to an anticipated speed (more or less instant) and that it also retrieved the correct data.
 
-### Captain's log 1503.09 - Project (official) turnaround
+## Week four
+
+### Captain's log 1603.09 - Project (official) turnaround
 
 Today I attended the seminar for the posters and afterwards we had a meeting with Olof discussing the conclusion of our project. He presented an idea and we presented our view of the current state of the project. We settled on pursuing the full DE part of the project since that fits better into our current view of the project (Someone got less hits than anticipated for high sequencing depths => we try to sub sample as presented the figure we did a couple of weeks ago in order to see if it is the distribution of the reads making the hits decrease). We also discussed the final analysis and the problems regarding not knowing the golden truth when we finally get our DE results and more or less just stated that we won't have time to make a thorough investigation and our samples do not have any additional information which could be used to assess the golden truth. After this we briefed each other on the sub sampling scripts and how they work, although I had to leave before Hugi was able to explain his whole script. I also said to the group that my next aim should be to start looking at the actual poster design where I'm currently thinking about a something along the lines of "Is less more? - A Unix story" (haha). Also I was thinking we might gain some more attention at the poster session if we decide to make something out-of-the-box thing, like maybe a patch over the results which you open after being presented with the project, our idea and **then** you can look at the results under the patch. This would probably sacrifice some scientific credits while gaining attention and I'm so far positive to the idea of making a **unique poster** in front of making a super-serious poster since that can be delivered by the persons presenting the poster at the session.
 
 Supplemental: My documentation of my script seem to be sufficient since Sailendra did some changes to it's function without needing my help or instruction. Nice.
+
+### Captain's log 1603.10 - Helping from a distance
+
+I helped Sailendra who was wondering a little bit if the results he was getting from my script seemed to be fine for putting into Hugis script. Both me and Hugi agreed that the data would probably be fine. I looked a little bit into the DE results uploaded to git (in the form of volcano plots). They seemed to make sense so I got curious of how the number of found DEGs would be found for the different sub samplings. I guess I'll have to wait for the results before we can compare the numbers. 
+
+## Week five 
+
+**NB:** I've got upcoming exams this week so much of my time will go to studying the final bit in preparation of those. Unfortunately they are both on the day before the project presentation. However, I mentioned this to the group on our first meeting so it won't be a surprise at least but it is a pity when deadlines line up.
+
+### Captain's log 1603.14 - Full sub sampling results
+
+Today the full sub sampling results came in. Sailendra said they seemed to have no negative effect on the DEGs which means they (probably). This was not the results we were "hoping" for, since our hypothesis would have been strengthened if the sub sampling would have been affected by some or several of our sub samplings. As of now it seems like that the data behaves as a saturated DE experiment where  further sequencing depths does not add anything as have been discussed in many articles looking for the most efficient sequencing depths. This intuitively makes sense but at the same time the starting point of this analysis was that we should be getting too few DE so we should probably compare our results to the results obtained back then. There is a possibility our experiment has been scewed towards finding more DE since we only use 3 biological replicates and not 16. 16 biological replicates would mean a less powerful analysis but the DEGs found would also be more general in the sense that they are present in a larger biological variation (more "general" DE genes for this treatment). So by now I would like to find out more about the exact analysis performed initially to give rise to our project with things as with **which programs were used** aka the pipeline, **if the replicates were pooled for the DE tests**, **if all 16 samples were pooled**, **how large variation is expected from going from 3 to 16 biological replicates** from literature and I should also probably look into what exact analysis we performed. When these factors (maybe some more) have been compared we might be able to see some possible connections to recommend some future work on the data.

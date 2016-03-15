@@ -42,3 +42,17 @@ This is my first time to use software to make poster. Today I watched many tutor
 
 Today I started to make the poster template. It likes this. Up till now, we have did trimming. I have tried adding some description of our project in the project. Subsampling and mapping are still being processed, we can later add the result of subsampling and mapping after we finished.
 ![](file:///Users/amy/Desktop/BB2490%20Poster%20.png)
+
+# 15/3/2016
+
+Meeting with Hugi and Sailendra. We removed all the unneeded file from Uppmax and moved some to nobackup so as to not overdraft the main project catalog. All mapping have been done. Sailendra also processed HTSeq, what we need to do is to look into the data we got. We have listed what we got from now.
+
+Results
+1.Mapped reads                        
+2.subsampling Algorithm  
+3.subsampling of mapped reads  
+4.gene to read counts for subsamples 
+5.differential expression 
+6.gene ontology 
+
+We have divided the results into 6 parts and each of us takes one or two to deal with. 

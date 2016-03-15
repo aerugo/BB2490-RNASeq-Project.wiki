@@ -41,4 +41,4 @@ This is my first time to use software to make poster. Today I watched many tutor
 # 7/3/2016
 
 Today I started to make the poster template. It likes this. Up till now, we have did trimming. I have tried adding some description of our project in the project. Subsampling and mapping are still being processed, we can later add the result of subsampling and mapping after we finished.
-![](file:///Users/amy/Desktop/BB2490%20Poster%20(1).png)
+![](file:///Users/amy/Desktop/BB2490%20Poster%20.png)

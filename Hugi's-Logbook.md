@@ -545,3 +545,12 @@ done <subsample_scheme.txt
 cat subsample_scheme.txt tempfile.txt > ${output}/${now}/subsample_log.txt
 rm tempfile.txt
 ```
+
+
+## March 15th - March 16th
+Was busy with other projects from March 9th to March 14th, but could work again now.
+I met with Sailendra and Amy on Tuesday to discuss how to finish the project. We came up with this strategy:
+![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/resources/blackboard.jpg)
+During the rest of Tuesday, I worked on methods section for poster and on the charts. On Wednesday, I spent most time on putting the poster together and fixing some design issues. As for results... well, our subsampling didn't really do much. So much for that idea. I guess negative results are results too. Hooray for negative results. I'll write a post-mortem about this whole project tomorrow or something. This diary is completely lacking all the nonsense we've had to deal with regarding that working with subsampling data like this ends you up with TERRABYTES of data, and we had to spend a lot of time restructuring our project last minute on Uppmax. Talk about big data... Now I'm kind of tired and frustrated after having to put much of the poster together as well. I need some sleep, and Sailendra does too (if you're reading this, go to sleep man!). 
+
+We have a poster now though. That's always something.

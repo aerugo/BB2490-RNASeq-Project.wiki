@@ -921,4 +921,80 @@ Yesterday and Today I was working up with finishing of projects. As the deadline
 
 My part was to get results for post mapping analysis that meant counts read count in each of features and understanding gene differential expression analysis in each of subsampling scheme. 
  
+In order to get understanding of features count from Htseq data I had to dig in count files that we get after running HTseq data. From [HtSeq page](http://www-huber.embl.de/users/anders/HTSeq/doc/count.html) I found out that there are atleast five features (no_feature,ambiguous ...) that leads to loss of our downstreaming analayitcal analysis. I believe it not only due to saturation of sequencing depth but also rather truncated information of RNA information that could have lead to not substantial increase on differentially expressed genes. Additionally, RNA sequencing is not only aimed at mRNA region, other forms of RNA that is tRNA, rRNA which are abundant in cell could have contaminated. Well in preprocessing steps, in retrospective we should have accounted for this fact and remove reads mapped to these regions.  One possible step from here would be interesting to see how much of our data is contaminated with other RNA reads. And will that affect the downstreaming analysis?
 
+Additionally, with earlier Gene ontologies methods I was unsatistfied as it took into consideration whole DESeq results. Hence to test only differential expressed genes, I looked in topGO gene ontology tools and modified the R script accordingly. The analysis now gave similar results as above however , I observed that the p -values are relatively lower as shown below:
+```
+SS1								
+	GO.ID	Term	Annotated	Significant	Expected	Rank in Fisher.classic	Fisher.elim	Fisher.classic
+1	GO:0005125	cytokine activity	99	56	15.98	1	9.00E-13	2.70E-20
+2	GO:0004872	receptor activity	467	145	75.38	2	0.00072	8.20E-17
+3	GO:0038023	signaling receptor activity	352	116	56.82	3	0.05655	1.20E-15
+4	GO:0060089	molecular transducer activity	631	172	101.86	4	0.35263	8.30E-14
+5	GO:0004888	transmembrane signaling receptor activit...	301	99	48.59	5	0.00169	1.90E-13
+6	GO:0006954	inflammatory response	353	163	57.87	1	3.50E-25	< 1e-30
+7	GO:0006952	defense response	999	302	163.77	2	0.023	< 1e-30
+8	GO:0050896	response to stimulus	3850	819	631.16	3	0.167	< 1e-30
+9	GO:0023052	signaling	2786	631	456.73	4	0.335	1.50E-28
+10	GO:0044700	single organism signaling	2782	630	456.07	5	0.465	1.80E-28
+11	GO:0005886	plasma membrane	1962	456	317.92	1	6.10E-08	2.50E-21
+12	GO:0071944	cell periphery	2009	463	325.53	2	0.49	6.50E-21
+13	GO:0005887	integral component of plasma membrane	569	177	92.2	3	2.60E-20	2.60E-20
+14	GO:0031226	intrinsic component of plasma membrane	594	182	96.25	4	0.32	4.40E-20
+15	GO:0005615	extracellular space	497	152	80.53	5	1.00E-16	1.00E-16
+								
+								
+SS2								
+	GO.ID	Term	Annotated	Significant	Expected	Rank in Fisher.classic	Fisher.elim	Fisher.classic
+1	GO:0005125	cytokine activity	116	61	18.84	1	7.10E-13	1.20E-19
+2	GO:0004872	receptor activity	539	163	87.55	2	0.0027	3.40E-17
+3	GO:0038023	signaling receptor activity	419	130	68.06	3	0.0899	8.60E-15
+4	GO:0005126	cytokine receptor binding	156	64	25.34	4	1.00E-05	8.50E-14
+5	GO:0060089	molecular transducer activity	717	191	116.46	5	0.4678	8.50E-14
+6	GO:0006954	inflammatory response	390	176	64.41	1	2.80E-23	< 1e-30
+7	GO:0006952	defense response	1097	325	181.19	2	0.023	< 1e-30
+8	GO:0050896	response to stimulus	4298	902	709.88	3	0.203	5.70E-30
+9	GO:0002376	immune system process	1605	414	265.09	4	0.208	1.60E-26
+10	GO:0044700	single organism signaling	3107	687	513.17	5	0.282	1.30E-25
+11	GO:0005886	plasma membrane	2201	504	358.97	1	1.20E-08	4.90E-21
+12	GO:0071944	cell periphery	2258	511	368.27	2	0.71	3.50E-20
+13	GO:0005615	extracellular space	576	174	93.94	3	5.00E-18	5.00E-18
+14	GO:0031226	intrinsic component of plasma membrane	706	202	115.15	4	0.11	6.30E-18
+15	GO:0005887	integral component of plasma membrane	679	195	110.74	5	4.10E-16	1.70E-17
+								
+SS3								
+	GO.ID	Term	Annotated	Significant	Expected	Rank in Fisher.classic	Fisher.elim	Fisher.classic
+1	GO:0005125	cytokine activity	115	63	19.15	1	1.00E-13	6.80E-21
+2	GO:0005126	cytokine receptor binding	158	66	26.31	2	6.70E-06	4.20E-14
+3	GO:0004872	receptor activity	569	162	94.74	3	0.0013	1.90E-13
+4	GO:0038023	signaling receptor activity	441	129	73.42	4	0.1392	9.00E-12
+5	GO:0060089	molecular transducer activity	752	192	125.21	5	0.4486	5.80E-11
+6	GO:0006954	inflammatory response	404	182	68.37	1	2.10E-19	< 1e-30
+7	GO:0006952	defense response	1094	333	185.15	2	0.05	< 1e-30
+8	GO:0050896	response to stimulus	4414	944	747.05	3	0.69	7.90E-30
+9	GO:0023052	signaling	3188	722	539.55	4	0.13	9.70E-27
+10	GO:0044700	single organism signaling	3184	721	538.88	5	0.17	1.20E-26
+11	GO:0005886	plasma membrane	2301	527	385.17	1	1.50E-06	3.50E-19
+12	GO:0071944	cell periphery	2361	535	395.21	2	0.67	1.90E-18
+13	GO:0031226	intrinsic component of plasma membrane	724	210	121.19	3	0.12	5.80E-18
+14	GO:0005887	integral component of plasma membrane	692	202	115.84	4	2.80E-16	1.30E-17
+15	GO:0005615	extracellular space	611	181	102.28	5	1.60E-16	1.60E-16
+								
+SS4								
+	GO.ID	Term	Annotated	Significant	Expected	Rank in Fisher.classic	Fisher.elim	Fisher.classic
+1	GO:0005125	cytokine activity	118	62	19.89	1	8.70E-13	4.60E-19
+2	GO:0004872	receptor activity	564	168	95.06	2	0.013	2.30E-15
+3	GO:0038023	signaling receptor activity	435	134	73.32	3	0.174	1.30E-13
+4	GO:0005126	cytokine receptor binding	161	66	27.14	4	7.10E-06	2.30E-13
+5	GO:0060089	molecular transducer activity	747	199	125.9	5	0.037	1.20E-12
+6	GO:0006954	inflammatory response	409	179	69.85	1	9.60E-21	< 1e-30
+7	GO:0050896	response to stimulus	4445	972	759.17	2	0.2593	< 1e-30
+8	GO:0007165	signal transduction	3001	702	512.55	3	5.50E-05	8.20E-29
+9	GO:0006952	defense response	1127	332	192.48	4	0.0066	9.00E-29
+10	GO:0044700	single organism signaling	3224	742	550.63	5	0.357	1.10E-28
+11	GO:0005886	plasma membrane	2371	544	400.64	1	5.40E-07	4.90E-19
+12	GO:0071944	cell periphery	2432	552	410.94	2	0.7	2.90E-18
+13	GO:0031226	intrinsic component of plasma membrane	754	216	127.41	3	0.12	2.90E-17
+14	GO:0005887	integral component of plasma membrane	722	208	122	4	9.00E-16	6.30E-17
+15	GO:0031224	intrinsic component of membrane	2529	559	427.33	5	0.39	7.20E-16
+```

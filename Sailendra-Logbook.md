@@ -913,3 +913,12 @@ GO:0016614 oxidoreductase activity, acting on CH-OH group of donors             
 
 
 From the above results it can be said that while the mapped reads increased from Subsampling -3 to subsampling 4 in sample S11. However the overall process remained static as there were no novel processes identified. This effect might be caused as in SN11 subsample4 only reads for the treated samples was increased while other remained the same. One interesting observation was in Subsample-3 as expected Biological processes response to lipopolysaccharide to be one of lowest p-value identified processes. However it was not statistically significant. This might be as number of ENSEMBLE genes don't have counterpart ENTREZ ID which lead to unidentified biological process which might have lead to low p-value in this processes.
+
+### Ides of March - 14/15 -- Finishing up project -- Making of poster ###
+
+Yesterday and Today I was working up with finishing of projects. As the deadline was near, I met with Hugi, Amy to discuss about going forward with project finish ups and poster. As scheduled, we then divided our portions as shown below
+![](https://rawgit.com/aerugo/BB2490-RNASeq-Project/master/resources/blackboard.jpg)
+
+My part was to get results for post mapping analysis that meant counts read count in each of features and understanding gene differential expression analysis in each of subsampling scheme. 
+ 
+

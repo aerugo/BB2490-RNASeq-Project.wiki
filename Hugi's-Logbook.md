@@ -554,3 +554,8 @@ I met with Sailendra and Amy on Tuesday to discuss how to finish the project. We
 During the rest of Tuesday, I worked on methods section for poster and on the charts. On Wednesday, I spent most time on putting the poster together and fixing some design issues. As for results... well, our subsampling didn't really do much. So much for that idea. I guess negative results are results too. Hooray for negative results. I'll write a post-mortem about this whole project tomorrow or something. This diary is completely lacking all the nonsense we've had to deal with regarding that working with subsampling data like this ends you up with TERRABYTES of data, and we had to spend a lot of time restructuring our project last minute on Uppmax. Talk about big data... Now I'm kind of tired and frustrated after having to put much of the poster together as well. I need some sleep, and Sailendra does too (if you're reading this, go to sleep man!). 
 
 We have a poster now though. That's always something.
+
+![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/doc/poster/BB2490%20Poster_SP%20Final.jpg)
+
+## March 17th
+Allright, 

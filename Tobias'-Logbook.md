@@ -130,7 +130,7 @@ I've been keeping an eye on the project while studying, mostly trying to keep up
 
 ![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/doc/poster/BB2490%20Poster_SP%20Final.jpg)
 
-### Captains log, stardate 1603.19 - Poster session
+### Captains log, stardate 1603.19 - Poster session & Conclusion
 
 Today we presented the project and it went fairly well. I have learned it can be quite hard to give a good picture of what  you have been doing in a project whilst not confusing your audience. Something which I had not anticipated was that the session also gave us room to reflect on our project and future work. The other posters were also very interesting and I got a chance to see what posters I liked, what I liked about them (etc.) and how this reflected on our poster. I have to say, it stood up quite well to my internal feedback with only one drawback, maybe some more effort should have been put into explaining the pictures (and it should say FDR < 0.05 and not 0.05 %). They were sometimes a little bit tricky to show what they depicted. Now I thought I should share some final thoughts about the project and where I leave it.
 

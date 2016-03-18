@@ -578,4 +578,10 @@ As we started to work on this, it became evident that processing took a long a l
 
 As we were running out of time, we decided to focus on differential expression and abandon the allele-specific expression analysis. We wanted to investigate weather differential expression would change once we subsampled the dataset. In order to do something a bit more general, we developed an algorithm and python/bash script that could be used to generate subsample schemes for any dataset which is sequenced unevenly in a similar fashion as ours. This algorithm worked as expected.
 
-So what about our results? Well, it turns out that subsampling didn't really do much. There was only a substatial 
+So what about our results? Well, it turns out that subsampling didn't really do much. Only the smallest subsampled dataset behaved differently, which is to be expected as the the coverage is pretty low in that case. It does however also show that coverage seems to become saturated at some point, after which deeper sequencing is not really beneficial, which is also an expected results. So yeah, results are mostly negative, and mostly expected. Very exciting science.
+
+So what could we have done differently? For a start, we could have grasped from the start how much work the data wrangling and logistics of this project would be. It would be easier to do this now that we've developed some familiarity with the tools at hand, and mastered bash scripting with parallell processess. We could also have focused our project more from the beginning, aiming at answering one research question rather than three.
+
+In general, it's been an interesting experience, especially since since we did a lot of our work on Uppmax. I've also become pretty decent at bash scripting, and I even managed to sneak in some python. And I got to try out STAR, which was pretty cool.
+
+Poster session tomorrow. Tobias and Amy are bringing some info on differentially expressed genes on printouts, which we will present as auxiliary material with the poster, that I'll go pick up tomorrow.

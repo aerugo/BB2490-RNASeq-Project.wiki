@@ -128,7 +128,7 @@ Today the full sub sampling results came in. Sailendra said they seemed to have 
 
 I've been keeping an eye on the project while studying, mostly trying to keep updated on the status of the project and too see if they needed answers from me (or if I could provide any answers). I also looked through Amy's Ontology work and it seemed fine. When the final poster was done I looked through it and it was really good.
 
-![]https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/doc/poster/BB2490%20Poster_SP%20Final.jpg
+![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/doc/poster/BB2490%20Poster_SP%20Final.jpg)
 
 ### Captains log, stardate 1603.19 - Poster session
 

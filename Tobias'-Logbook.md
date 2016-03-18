@@ -144,4 +144,4 @@ I can go on and on about this and get in to greater detail about further work an
 
 Captain signing off at 22:03. Computer, terminate log entry.
 
-# =/\=
+[id]:http://cdn.wccftech.com/wp-content/uploads/2015/06/Patch_starfleet_command_2000.png

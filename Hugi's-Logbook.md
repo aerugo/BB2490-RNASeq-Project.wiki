@@ -558,4 +558,24 @@ We have a poster now though. That's always something.
 ![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/doc/poster/BB2490%20Poster_SP%20Final.jpg)
 
 ## March 17th
-Allright, 
+Alright, lets do a little post mortem on this project.
+First things first, it turned out to be a different project than we originally planned. In the initial instructions, were were supposed to do the following:
+
+1. Detect differentially expressed genes in human blood, between a set of inflammatory and a set of non-inflammatory samples.
+2. Detect genes that exhibit allele-specific expression in individual samples.
+
+In addition to these two research questions, there was a third objective, described as follows:
+"In initial studies, we have seen that these data sets behave rather oddly (e.g., there are surprisingly few differentially expressed genes), and one hypothesis is that the sequencing has reached a depth such that it impairs the ability to find differentially expressed genes and genes with allele-specific expression. Thus, we would like to try a sub-sampling strategy where only a certain percentage of the reads are used."
+
+We set out to find a way to do all of these things. Once we got started however, it quickly became evident that the size of the dataset was a challenge in and of itself. We had around 200 GB of raw reads in compressed text files in fasta format. For each sample, we effectively had 8 technical replicates, two flow cells with four lanes in each. In order to get this data ready for analysis, we had to:
+
+1. Trim adapters and eliminate low quality reads
+2. Generate index for STAR RNA-seq aligner based on Hg38.
+3. Map reads to indexed reference genome.
+4. Subsample the data in some way.
+
+As we started to work on this, it became evident that processing took a long a long time due to the quantity of reads. And every time we processed the data in some way, our total data footprint grew as we didn't want to throw away intermediary data in case we had to backtrack. Once we had mapped the reads to the indexed reference, we then had to generate a number of subsampled datasets, further expanding our already humongous dataset. In the end, we were dealing with terrabytes of data, which put us in a bind once Uppmax implemented a stricter policy on overdrafting hard disk quotas. 
+
+As we were running out of time, we decided to focus on differential expression and abandon the allele-specific expression analysis. We wanted to investigate weather differential expression would change once we subsampled the dataset. In order to do something a bit more general, we developed an algorithm and python/bash script that could be used to generate subsample schemes for any dataset which is sequenced unevenly in a similar fashion as ours. This algorithm worked as expected.
+
+So what about our results? Well, it turns out that subsampling didn't really do much. There was only a substatial 

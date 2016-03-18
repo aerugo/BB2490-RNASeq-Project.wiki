@@ -144,4 +144,4 @@ I can go on and on about this and get in to greater detail about further work an
 
 Captain signing off at 22:03. Computer, terminate log entry.
 
-[id]:https://raw.githubusercontent.com/Majsstenen/Pictures/master/starfleet.png
+![](https://raw.githubusercontent.com/Majsstenen/Pictures/master/starfleet.png)

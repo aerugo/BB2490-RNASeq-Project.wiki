@@ -60,3 +60,13 @@ We have divided the results into 6 parts and each of us takes one or two to deal
 16/3/2016
 This is our final poster.
 ![](https://raw.githubusercontent.com/aerugo/BB2490-RNASeq-Project/master/doc/poster/BB2490%20Poster_SP%20Final.jpg)   
+
+18/3/2016
+Today is the show time. This is my first time to have poster presentation. I did not expect there are snacks and beverage, this is more causal than what I expected. 
+
+From this presentation, I found that sometimes it is difficult to make a graph which is easy for audiences to get we have and want to present. We are the one who do research so we know what they means. During the poster presentation, fews people ask for further explanation of the graphs, I think maybe we need some improvement on graph so as to make it more reader-friendly and understandable.
+
+Compared to other groups, I think we have much more data to deal with, and yes this is challenge to us because the project takes so many computational time to do the trimming and mapping. But, we have try to do something to reduce the computational time, like combining reads from same lanes in two flowcells so that we have 48 samples rather than 96 samples to do mapping. 
+
+We do not have enough time to do whole samples, but with the pipeline we made for this project, I think we can try full 16 samples from 8 individuals next time, and hence we may if the biological variance enough to see the impaired ability to find DEGs which gave rise to this project. If it was found again the full sub sampling should be done to see if the sub sampling effects the results here or if it only is the biological reference.
+ 
